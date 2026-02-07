@@ -37,6 +37,10 @@ namespace MediaTekDocuments.dal
         private const string POST = "POST";
         /// <summary>
         /// méthode HTTP pour update
+        private const string PUT = "PUT";        
+        /// <summary>
+        /// méthode HTTP pour delete
+        private const string DELETE = "DELETE";
 
         /// <summary>
         /// Méthode privée pour créer un singleton
@@ -163,6 +167,181 @@ namespace MediaTekDocuments.dal
             return false;
         }
 
+        public bool AjouterDocument(Document doc, string type)
+        {
+            try
+            {
+                string jsonDoc = JsonConvert.SerializeObject(new
+                {
+                    id = doc.Id,
+                    titre = doc.Titre,
+                    image = doc.Image,
+                    idgenre = doc.IdGenre,
+                    idpublic = doc.IdPublic,
+                    idrayon = doc.IdRayon
+                });
+                var resDoc = TraitementRecup<Document>(POST, "document", "champs=" + jsonDoc);
+                if (resDoc == null) return false;
+
+                string jsonSpec = "";
+                switch (type.ToLower())
+                {
+                    case "livre":
+                        string jsonLivre = JsonConvert.SerializeObject(new
+                        {
+                            id = doc.Id
+                        });
+
+                        TraitementRecup<Document>(POST, "livres_dvd", "champs=" + jsonLivre);
+                        Livre l = (Livre)doc;
+                        jsonSpec = JsonConvert.SerializeObject(new
+                        {
+                            id = l.Id,
+                            ISBN = l.Isbn,
+                            auteur = l.Auteur,
+                            collection = l.Collection
+                        });
+                        return TraitementRecup<Livre>(POST, "livre", "champs=" + jsonSpec) != null;
+
+                    case "dvd":
+                        string jsonDvd = JsonConvert.SerializeObject(new
+                        {
+                            id = doc.Id
+                        });
+
+                        TraitementRecup<Document>(POST, "livres_dvd", "champs=" + jsonDvd);
+                        Dvd d = (Dvd)doc;
+                        jsonSpec = JsonConvert.SerializeObject(new
+                        {
+                            id = d.Id,
+                            synopsis = d.Synopsis,
+                            realisateur = d.Realisateur,
+                            duree = d.Duree
+                        });
+                        return TraitementRecup<Dvd>(POST, "dvd", "champs=" + jsonSpec) != null;
+
+                    case "revue":
+                        Revue r = (Revue)doc;
+                        jsonSpec = JsonConvert.SerializeObject(new
+                        {
+                            id = r.Id,
+                            periodicite = r.Periodicite,
+                            delaiMiseADispo = r.DelaiMiseADispo
+                        });
+                        return TraitementRecup<Revue>(POST, "revue", "champs=" + jsonSpec) != null;
+
+                    default:
+                        return false;
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+                return false;
+            }
+        }
+
+        public bool ModifierDocument(Document doc, string type)
+        {
+            try
+            {
+                string jsonDoc = JsonConvert.SerializeObject(new
+                {
+                    titre = doc.Titre,
+                    image = doc.Image,
+                    idgenre = doc.IdGenre,
+                    idpublic = doc.IdPublic,
+                    idrayon = doc.IdRayon
+                });
+                Console.WriteLine(doc.Id);
+
+                Console.WriteLine(jsonDoc);
+                var resDoc = TraitementRecup<Document>(PUT, "document/" + doc.Id, "champs=" + jsonDoc);
+
+                Console.WriteLine(doc.IdPublic);
+                if (resDoc == null) return false;
+                string jsonSpec = "";
+                switch (type.ToLower())
+                {
+                    case "livre":
+                        Livre l = (Livre)doc;
+                        jsonSpec = JsonConvert.SerializeObject(new
+                        {
+                            ISBN = l.Isbn,
+                            auteur = l.Auteur,
+                            collection = l.Collection
+                        });
+                        Console.WriteLine(jsonSpec);
+                        return TraitementRecup<Livre>(PUT, "livre/" + l.Id, "champs=" + jsonSpec) != null;
+
+                    case "dvd":
+                        Dvd d = (Dvd)doc;
+                        jsonSpec = JsonConvert.SerializeObject(new
+                        {
+                            synopsis = d.Synopsis,
+                            realisateur = d.Realisateur,
+                            duree = d.Duree
+                        });
+                        return TraitementRecup<Dvd>(PUT, "dvd/" + d.Id, "champs=" + jsonSpec) != null;
+
+                    case "revue":
+                        Revue r = (Revue)doc;
+                        jsonSpec = JsonConvert.SerializeObject(new
+                        {
+                            periodicite = r.Periodicite,
+                            delaiMiseADispo = r.DelaiMiseADispo
+                        });
+                        return TraitementRecup<Revue>(PUT, "revue/" + r.Id, "champs=" + jsonSpec) != null;
+
+                    default: return false;
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+                return false;
+            }
+        }
+
+        public bool SupprimerDocument(string id, string type)
+        {
+            try
+            {
+                Console.WriteLine(id, type);
+                // Vérification des exemplaires
+                var exemplaires = TraitementRecup<Exemplaire>(GET, "exemplaire/" + convertToJson("id", id), null);
+                if (exemplaires.Count > 0) return false;
+
+                // Vérification des commandes
+                var commandes = TraitementRecup<CommandeDocument>(GET, "commandedocument/" + convertToJson("idLivreDvd", id), null);
+                if (commandes.Count > 0) return false;
+
+                // Suppression de la table
+                switch (type.ToLower())
+                {
+                    case "livre":
+                        TraitementRecup<Livre>(DELETE, "livre/" + convertToJson("id", id), null);
+                        TraitementRecup<Livre>(DELETE, "livres_dvd/" + convertToJson("id", id), null);
+                        break;
+                    case "dvd":
+                        TraitementRecup<Dvd>(DELETE, "dvd/" + convertToJson("id", id), null);
+                        TraitementRecup<Dvd>(DELETE, "livres_dvd/" + convertToJson("id", id), null);
+                        break;
+                    case "revue":
+                        TraitementRecup<Revue>(DELETE, "revue/" + convertToJson("id", id), null);
+                        break;
+                }
+
+                // Suppression du document
+                return TraitementRecup<Document>(DELETE, "document/" + convertToJson("id", id), null) != null;
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+                return false;
+            }
+        }
+
         /// <summary>
         /// Traitement de la récupération du retour de l'api, avec conversion du json en liste pour les select (GET)
         /// </summary>
@@ -192,7 +371,7 @@ namespace MediaTekDocuments.dal
                 }
                 else
                 {
-                    Console.WriteLine("code erreur = " + code + " message = " + (String)retour["message"]);
+                    Console.WriteLine("code erreur = " + code + " Methode = " + methode + message + " message = " + (String)retour["message"] + parametres);
                 }
             }catch(Exception e)
             {
@@ -243,6 +422,5 @@ namespace MediaTekDocuments.dal
                 serializer.Serialize(writer, value);
             }
         }
-
     }
 }

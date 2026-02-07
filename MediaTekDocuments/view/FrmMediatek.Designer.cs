@@ -32,6 +32,11 @@ namespace MediaTekDocuments.view
             this.tabOngletsApplication = new System.Windows.Forms.TabControl();
             this.tabLivres = new System.Windows.Forms.TabPage();
             this.grpLivresInfos = new System.Windows.Forms.GroupBox();
+            this.cbxLivreRayonEdit = new System.Windows.Forms.ComboBox();
+            this.cbxLivrePublicEdit = new System.Windows.Forms.ComboBox();
+            this.cbxLivreGenreEdit = new System.Windows.Forms.ComboBox();
+            this.btnAnnulerLivre = new System.Windows.Forms.Button();
+            this.btnEnregistrerLivre = new System.Windows.Forms.Button();
             this.label59 = new System.Windows.Forms.Label();
             this.txbLivresIsbn = new System.Windows.Forms.TextBox();
             this.txbLivresImage = new System.Windows.Forms.TextBox();
@@ -53,6 +58,9 @@ namespace MediaTekDocuments.view
             this.label12 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.grpLivresRecherche = new System.Windows.Forms.GroupBox();
+            this.btnSupprimerLivre = new System.Windows.Forms.Button();
+            this.btnModifierLivre = new System.Windows.Forms.Button();
+            this.btnAjoutLivre = new System.Windows.Forms.Button();
             this.btnLivresAnnulRayons = new System.Windows.Forms.Button();
             this.btnlivresAnnulPublics = new System.Windows.Forms.Button();
             this.btnLivresNumRecherche = new System.Windows.Forms.Button();
@@ -70,6 +78,11 @@ namespace MediaTekDocuments.view
             this.txbLivresTitreRecherche = new System.Windows.Forms.TextBox();
             this.tabDvd = new System.Windows.Forms.TabPage();
             this.grpDvdInfos = new System.Windows.Forms.GroupBox();
+            this.cbxDvdRayonEdit = new System.Windows.Forms.ComboBox();
+            this.cbxDvdPublicEdit = new System.Windows.Forms.ComboBox();
+            this.cbxDvdGenreEdit = new System.Windows.Forms.ComboBox();
+            this.btnAnnulerDvd = new System.Windows.Forms.Button();
+            this.btnEnregistrerDvd = new System.Windows.Forms.Button();
             this.label58 = new System.Windows.Forms.Label();
             this.txbDvdDuree = new System.Windows.Forms.TextBox();
             this.txbDvdImage = new System.Windows.Forms.TextBox();
@@ -91,6 +104,9 @@ namespace MediaTekDocuments.view
             this.label30 = new System.Windows.Forms.Label();
             this.label31 = new System.Windows.Forms.Label();
             this.grpDvdRecherche = new System.Windows.Forms.GroupBox();
+            this.btnSupprimerDvd = new System.Windows.Forms.Button();
+            this.btnModifierDvd = new System.Windows.Forms.Button();
+            this.btnAjoutDvd = new System.Windows.Forms.Button();
             this.btnDvdAnnulRayons = new System.Windows.Forms.Button();
             this.btnDvdAnnulPublics = new System.Windows.Forms.Button();
             this.btnDvdNumRecherche = new System.Windows.Forms.Button();
@@ -108,6 +124,11 @@ namespace MediaTekDocuments.view
             this.txbDvdTitreRecherche = new System.Windows.Forms.TextBox();
             this.tabRevues = new System.Windows.Forms.TabPage();
             this.grpRevuesInfos = new System.Windows.Forms.GroupBox();
+            this.cbxRevueRayonEdit = new System.Windows.Forms.ComboBox();
+            this.cbxRevuePublicEdit = new System.Windows.Forms.ComboBox();
+            this.cbxRevueGenreEdit = new System.Windows.Forms.ComboBox();
+            this.btnAnnulerRevue = new System.Windows.Forms.Button();
+            this.btnEnregistrerRevue = new System.Windows.Forms.Button();
             this.label57 = new System.Windows.Forms.Label();
             this.txbRevuesImage = new System.Windows.Forms.TextBox();
             this.txbRevuesRayon = new System.Windows.Forms.TextBox();
@@ -127,6 +148,9 @@ namespace MediaTekDocuments.view
             this.label46 = new System.Windows.Forms.Label();
             this.label47 = new System.Windows.Forms.Label();
             this.grpRevuesRecherche = new System.Windows.Forms.GroupBox();
+            this.btnSupprimerRevue = new System.Windows.Forms.Button();
+            this.btnModifierRevue = new System.Windows.Forms.Button();
+            this.btnAjoutRevue = new System.Windows.Forms.Button();
             this.btnRevuesAnnulRayons = new System.Windows.Forms.Button();
             this.btnRevuesAnnulPublics = new System.Windows.Forms.Button();
             this.btnRevuesNumRecherche = new System.Windows.Forms.Button();
@@ -214,7 +238,7 @@ namespace MediaTekDocuments.view
             this.tabOngletsApplication.Location = new System.Drawing.Point(0, 0);
             this.tabOngletsApplication.Name = "tabOngletsApplication";
             this.tabOngletsApplication.SelectedIndex = 0;
-            this.tabOngletsApplication.Size = new System.Drawing.Size(883, 659);
+            this.tabOngletsApplication.Size = new System.Drawing.Size(883, 693);
             this.tabOngletsApplication.TabIndex = 0;
             // 
             // tabLivres
@@ -223,7 +247,7 @@ namespace MediaTekDocuments.view
             this.tabLivres.Controls.Add(this.grpLivresRecherche);
             this.tabLivres.Location = new System.Drawing.Point(4, 22);
             this.tabLivres.Name = "tabLivres";
-            this.tabLivres.Size = new System.Drawing.Size(875, 633);
+            this.tabLivres.Size = new System.Drawing.Size(875, 667);
             this.tabLivres.TabIndex = 2;
             this.tabLivres.Text = "Livres";
             this.tabLivres.UseVisualStyleBackColor = true;
@@ -231,6 +255,11 @@ namespace MediaTekDocuments.view
             // 
             // grpLivresInfos
             // 
+            this.grpLivresInfos.Controls.Add(this.cbxLivreRayonEdit);
+            this.grpLivresInfos.Controls.Add(this.cbxLivrePublicEdit);
+            this.grpLivresInfos.Controls.Add(this.cbxLivreGenreEdit);
+            this.grpLivresInfos.Controls.Add(this.btnAnnulerLivre);
+            this.grpLivresInfos.Controls.Add(this.btnEnregistrerLivre);
             this.grpLivresInfos.Controls.Add(this.label59);
             this.grpLivresInfos.Controls.Add(this.txbLivresIsbn);
             this.grpLivresInfos.Controls.Add(this.txbLivresImage);
@@ -253,10 +282,59 @@ namespace MediaTekDocuments.view
             this.grpLivresInfos.Controls.Add(this.label9);
             this.grpLivresInfos.Location = new System.Drawing.Point(8, 381);
             this.grpLivresInfos.Name = "grpLivresInfos";
-            this.grpLivresInfos.Size = new System.Drawing.Size(859, 245);
+            this.grpLivresInfos.Size = new System.Drawing.Size(859, 258);
             this.grpLivresInfos.TabIndex = 19;
             this.grpLivresInfos.TabStop = false;
             this.grpLivresInfos.Text = "Informations détaillées";
+            // 
+            // cbxLivreRayonEdit
+            // 
+            this.cbxLivreRayonEdit.DisplayMember = "Libelle";
+            this.cbxLivreRayonEdit.FormattingEnabled = true;
+            this.cbxLivreRayonEdit.Location = new System.Drawing.Point(150, 169);
+            this.cbxLivreRayonEdit.Name = "cbxLivreRayonEdit";
+            this.cbxLivreRayonEdit.Size = new System.Drawing.Size(193, 21);
+            this.cbxLivreRayonEdit.TabIndex = 38;
+            this.cbxLivreRayonEdit.ValueMember = "Id";
+            // 
+            // cbxLivrePublicEdit
+            // 
+            this.cbxLivrePublicEdit.DisplayMember = "Libelle";
+            this.cbxLivrePublicEdit.FormattingEnabled = true;
+            this.cbxLivrePublicEdit.Location = new System.Drawing.Point(150, 144);
+            this.cbxLivrePublicEdit.Name = "cbxLivrePublicEdit";
+            this.cbxLivrePublicEdit.Size = new System.Drawing.Size(193, 21);
+            this.cbxLivrePublicEdit.TabIndex = 37;
+            this.cbxLivrePublicEdit.ValueMember = "Id";
+            // 
+            // cbxLivreGenreEdit
+            // 
+            this.cbxLivreGenreEdit.DisplayMember = "Libelle";
+            this.cbxLivreGenreEdit.FormattingEnabled = true;
+            this.cbxLivreGenreEdit.Location = new System.Drawing.Point(150, 120);
+            this.cbxLivreGenreEdit.Name = "cbxLivreGenreEdit";
+            this.cbxLivreGenreEdit.Size = new System.Drawing.Size(193, 21);
+            this.cbxLivreGenreEdit.TabIndex = 36;
+            this.cbxLivreGenreEdit.ValueMember = "Id";
+            // 
+            // btnAnnulerLivre
+            // 
+            this.btnAnnulerLivre.Location = new System.Drawing.Point(87, 228);
+            this.btnAnnulerLivre.Name = "btnAnnulerLivre";
+            this.btnAnnulerLivre.Size = new System.Drawing.Size(75, 23);
+            this.btnAnnulerLivre.TabIndex = 35;
+            this.btnAnnulerLivre.Text = "Annuler";
+            this.btnAnnulerLivre.UseVisualStyleBackColor = true;
+            // 
+            // btnEnregistrerLivre
+            // 
+            this.btnEnregistrerLivre.Location = new System.Drawing.Point(6, 228);
+            this.btnEnregistrerLivre.Name = "btnEnregistrerLivre";
+            this.btnEnregistrerLivre.Size = new System.Drawing.Size(75, 23);
+            this.btnEnregistrerLivre.TabIndex = 34;
+            this.btnEnregistrerLivre.Text = "Enregistrer";
+            this.btnEnregistrerLivre.UseVisualStyleBackColor = true;
+            this.btnEnregistrerLivre.Click += new System.EventHandler(this.btnEnregistrerLivre_Click);
             // 
             // label59
             // 
@@ -442,6 +520,9 @@ namespace MediaTekDocuments.view
             // 
             // grpLivresRecherche
             // 
+            this.grpLivresRecherche.Controls.Add(this.btnSupprimerLivre);
+            this.grpLivresRecherche.Controls.Add(this.btnModifierLivre);
+            this.grpLivresRecherche.Controls.Add(this.btnAjoutLivre);
             this.grpLivresRecherche.Controls.Add(this.btnLivresAnnulRayons);
             this.grpLivresRecherche.Controls.Add(this.btnlivresAnnulPublics);
             this.grpLivresRecherche.Controls.Add(this.btnLivresNumRecherche);
@@ -464,9 +545,39 @@ namespace MediaTekDocuments.view
             this.grpLivresRecherche.TabStop = false;
             this.grpLivresRecherche.Text = "Recherches";
             // 
+            // btnSupprimerLivre
+            // 
+            this.btnSupprimerLivre.Location = new System.Drawing.Point(171, 329);
+            this.btnSupprimerLivre.Name = "btnSupprimerLivre";
+            this.btnSupprimerLivre.Size = new System.Drawing.Size(75, 23);
+            this.btnSupprimerLivre.TabIndex = 22;
+            this.btnSupprimerLivre.Text = "Supprimer";
+            this.btnSupprimerLivre.UseVisualStyleBackColor = true;
+            this.btnSupprimerLivre.Click += new System.EventHandler(this.btnSupprimerLivre_Click);
+            // 
+            // btnModifierLivre
+            // 
+            this.btnModifierLivre.Location = new System.Drawing.Point(90, 329);
+            this.btnModifierLivre.Name = "btnModifierLivre";
+            this.btnModifierLivre.Size = new System.Drawing.Size(75, 23);
+            this.btnModifierLivre.TabIndex = 21;
+            this.btnModifierLivre.Text = "Modifer";
+            this.btnModifierLivre.UseVisualStyleBackColor = true;
+            this.btnModifierLivre.Click += new System.EventHandler(this.btnModifierLivre_Click);
+            // 
+            // btnAjoutLivre
+            // 
+            this.btnAjoutLivre.Location = new System.Drawing.Point(9, 329);
+            this.btnAjoutLivre.Name = "btnAjoutLivre";
+            this.btnAjoutLivre.Size = new System.Drawing.Size(75, 23);
+            this.btnAjoutLivre.TabIndex = 20;
+            this.btnAjoutLivre.Text = "Ajouter";
+            this.btnAjoutLivre.UseVisualStyleBackColor = true;
+            this.btnAjoutLivre.Click += new System.EventHandler(this.btnAjoutLivre_Click);
+            // 
             // btnLivresAnnulRayons
             // 
-            this.btnLivresAnnulRayons.Location = new System.Drawing.Point(833, 104);
+            this.btnLivresAnnulRayons.Location = new System.Drawing.Point(833, 80);
             this.btnLivresAnnulRayons.Name = "btnLivresAnnulRayons";
             this.btnLivresAnnulRayons.Size = new System.Drawing.Size(22, 22);
             this.btnLivresAnnulRayons.TabIndex = 16;
@@ -476,7 +587,7 @@ namespace MediaTekDocuments.view
             // 
             // btnlivresAnnulPublics
             // 
-            this.btnlivresAnnulPublics.Location = new System.Drawing.Point(833, 60);
+            this.btnlivresAnnulPublics.Location = new System.Drawing.Point(833, 47);
             this.btnlivresAnnulPublics.Name = "btnlivresAnnulPublics";
             this.btnlivresAnnulPublics.Size = new System.Drawing.Size(22, 22);
             this.btnlivresAnnulPublics.TabIndex = 15;
@@ -525,7 +636,7 @@ namespace MediaTekDocuments.view
             // cbxLivresRayons
             // 
             this.cbxLivresRayons.FormattingEnabled = true;
-            this.cbxLivresRayons.Location = new System.Drawing.Point(620, 105);
+            this.cbxLivresRayons.Location = new System.Drawing.Point(620, 81);
             this.cbxLivresRayons.Name = "cbxLivresRayons";
             this.cbxLivresRayons.Size = new System.Drawing.Size(207, 21);
             this.cbxLivresRayons.TabIndex = 10;
@@ -535,7 +646,7 @@ namespace MediaTekDocuments.view
             // 
             this.label21.AutoSize = true;
             this.label21.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label21.Location = new System.Drawing.Point(458, 108);
+            this.label21.Location = new System.Drawing.Point(458, 84);
             this.label21.Name = "label21";
             this.label21.Size = new System.Drawing.Size(153, 13);
             this.label21.TabIndex = 9;
@@ -544,7 +655,7 @@ namespace MediaTekDocuments.view
             // cbxLivresPublics
             // 
             this.cbxLivresPublics.FormattingEnabled = true;
-            this.cbxLivresPublics.Location = new System.Drawing.Point(620, 60);
+            this.cbxLivresPublics.Location = new System.Drawing.Point(620, 47);
             this.cbxLivresPublics.Name = "cbxLivresPublics";
             this.cbxLivresPublics.Size = new System.Drawing.Size(207, 21);
             this.cbxLivresPublics.TabIndex = 8;
@@ -554,7 +665,7 @@ namespace MediaTekDocuments.view
             // 
             this.label20.AutoSize = true;
             this.label20.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label20.Location = new System.Drawing.Point(458, 63);
+            this.label20.Location = new System.Drawing.Point(458, 50);
             this.label20.Name = "label20";
             this.label20.Size = new System.Drawing.Size(156, 13);
             this.label20.TabIndex = 7;
@@ -586,7 +697,7 @@ namespace MediaTekDocuments.view
             this.dgvLivresListe.AllowUserToResizeColumns = false;
             this.dgvLivresListe.AllowUserToResizeRows = false;
             this.dgvLivresListe.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvLivresListe.Location = new System.Drawing.Point(9, 150);
+            this.dgvLivresListe.Location = new System.Drawing.Point(9, 123);
             this.dgvLivresListe.MultiSelect = false;
             this.dgvLivresListe.Name = "dgvLivresListe";
             this.dgvLivresListe.ReadOnly = true;
@@ -621,7 +732,7 @@ namespace MediaTekDocuments.view
             this.tabDvd.Controls.Add(this.grpDvdRecherche);
             this.tabDvd.Location = new System.Drawing.Point(4, 22);
             this.tabDvd.Name = "tabDvd";
-            this.tabDvd.Size = new System.Drawing.Size(875, 633);
+            this.tabDvd.Size = new System.Drawing.Size(875, 667);
             this.tabDvd.TabIndex = 3;
             this.tabDvd.Text = "DVD";
             this.tabDvd.UseVisualStyleBackColor = true;
@@ -629,6 +740,11 @@ namespace MediaTekDocuments.view
             // 
             // grpDvdInfos
             // 
+            this.grpDvdInfos.Controls.Add(this.cbxDvdRayonEdit);
+            this.grpDvdInfos.Controls.Add(this.cbxDvdPublicEdit);
+            this.grpDvdInfos.Controls.Add(this.cbxDvdGenreEdit);
+            this.grpDvdInfos.Controls.Add(this.btnAnnulerDvd);
+            this.grpDvdInfos.Controls.Add(this.btnEnregistrerDvd);
             this.grpDvdInfos.Controls.Add(this.label58);
             this.grpDvdInfos.Controls.Add(this.txbDvdDuree);
             this.grpDvdInfos.Controls.Add(this.txbDvdImage);
@@ -651,10 +767,52 @@ namespace MediaTekDocuments.view
             this.grpDvdInfos.Controls.Add(this.label31);
             this.grpDvdInfos.Location = new System.Drawing.Point(8, 381);
             this.grpDvdInfos.Name = "grpDvdInfos";
-            this.grpDvdInfos.Size = new System.Drawing.Size(859, 245);
+            this.grpDvdInfos.Size = new System.Drawing.Size(859, 278);
             this.grpDvdInfos.TabIndex = 21;
             this.grpDvdInfos.TabStop = false;
             this.grpDvdInfos.Text = "Informations détaillées";
+            // 
+            // cbxDvdRayonEdit
+            // 
+            this.cbxDvdRayonEdit.FormattingEnabled = true;
+            this.cbxDvdRayonEdit.Location = new System.Drawing.Point(150, 189);
+            this.cbxDvdRayonEdit.Name = "cbxDvdRayonEdit";
+            this.cbxDvdRayonEdit.Size = new System.Drawing.Size(193, 21);
+            this.cbxDvdRayonEdit.TabIndex = 41;
+            // 
+            // cbxDvdPublicEdit
+            // 
+            this.cbxDvdPublicEdit.FormattingEnabled = true;
+            this.cbxDvdPublicEdit.Location = new System.Drawing.Point(150, 164);
+            this.cbxDvdPublicEdit.Name = "cbxDvdPublicEdit";
+            this.cbxDvdPublicEdit.Size = new System.Drawing.Size(193, 21);
+            this.cbxDvdPublicEdit.TabIndex = 40;
+            // 
+            // cbxDvdGenreEdit
+            // 
+            this.cbxDvdGenreEdit.FormattingEnabled = true;
+            this.cbxDvdGenreEdit.Location = new System.Drawing.Point(150, 140);
+            this.cbxDvdGenreEdit.Name = "cbxDvdGenreEdit";
+            this.cbxDvdGenreEdit.Size = new System.Drawing.Size(193, 21);
+            this.cbxDvdGenreEdit.TabIndex = 39;
+            // 
+            // btnAnnulerDvd
+            // 
+            this.btnAnnulerDvd.Location = new System.Drawing.Point(87, 245);
+            this.btnAnnulerDvd.Name = "btnAnnulerDvd";
+            this.btnAnnulerDvd.Size = new System.Drawing.Size(75, 23);
+            this.btnAnnulerDvd.TabIndex = 37;
+            this.btnAnnulerDvd.Text = "Annuler";
+            this.btnAnnulerDvd.UseVisualStyleBackColor = true;
+            // 
+            // btnEnregistrerDvd
+            // 
+            this.btnEnregistrerDvd.Location = new System.Drawing.Point(6, 245);
+            this.btnEnregistrerDvd.Name = "btnEnregistrerDvd";
+            this.btnEnregistrerDvd.Size = new System.Drawing.Size(75, 23);
+            this.btnEnregistrerDvd.TabIndex = 36;
+            this.btnEnregistrerDvd.Text = "Enregistrer";
+            this.btnEnregistrerDvd.UseVisualStyleBackColor = true;
             // 
             // label58
             // 
@@ -716,6 +874,7 @@ namespace MediaTekDocuments.view
             this.txbDvdSynopsis.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.txbDvdSynopsis.Size = new System.Drawing.Size(391, 39);
             this.txbDvdSynopsis.TabIndex = 27;
+            this.txbDvdSynopsis.Text = " ";
             // 
             // txbDvdRealisateur
             // 
@@ -843,6 +1002,9 @@ namespace MediaTekDocuments.view
             // 
             // grpDvdRecherche
             // 
+            this.grpDvdRecherche.Controls.Add(this.btnSupprimerDvd);
+            this.grpDvdRecherche.Controls.Add(this.btnModifierDvd);
+            this.grpDvdRecherche.Controls.Add(this.btnAjoutDvd);
             this.grpDvdRecherche.Controls.Add(this.btnDvdAnnulRayons);
             this.grpDvdRecherche.Controls.Add(this.btnDvdAnnulPublics);
             this.grpDvdRecherche.Controls.Add(this.btnDvdNumRecherche);
@@ -865,9 +1027,39 @@ namespace MediaTekDocuments.view
             this.grpDvdRecherche.TabStop = false;
             this.grpDvdRecherche.Text = "Recherches";
             // 
+            // btnSupprimerDvd
+            // 
+            this.btnSupprimerDvd.Location = new System.Drawing.Point(171, 334);
+            this.btnSupprimerDvd.Name = "btnSupprimerDvd";
+            this.btnSupprimerDvd.Size = new System.Drawing.Size(75, 23);
+            this.btnSupprimerDvd.TabIndex = 19;
+            this.btnSupprimerDvd.Text = "Supprimer";
+            this.btnSupprimerDvd.UseVisualStyleBackColor = true;
+            this.btnSupprimerDvd.Click += new System.EventHandler(this.btnSupprimerDvd_Click);
+            // 
+            // btnModifierDvd
+            // 
+            this.btnModifierDvd.Location = new System.Drawing.Point(90, 334);
+            this.btnModifierDvd.Name = "btnModifierDvd";
+            this.btnModifierDvd.Size = new System.Drawing.Size(75, 23);
+            this.btnModifierDvd.TabIndex = 18;
+            this.btnModifierDvd.Text = "Modifer";
+            this.btnModifierDvd.UseVisualStyleBackColor = true;
+            this.btnModifierDvd.Click += new System.EventHandler(this.btnModifierDvd_Click);
+            // 
+            // btnAjoutDvd
+            // 
+            this.btnAjoutDvd.Location = new System.Drawing.Point(9, 334);
+            this.btnAjoutDvd.Name = "btnAjoutDvd";
+            this.btnAjoutDvd.Size = new System.Drawing.Size(75, 23);
+            this.btnAjoutDvd.TabIndex = 17;
+            this.btnAjoutDvd.Text = "Ajouter";
+            this.btnAjoutDvd.UseVisualStyleBackColor = true;
+            this.btnAjoutDvd.Click += new System.EventHandler(this.btnAjoutDvd_Click);
+            // 
             // btnDvdAnnulRayons
             // 
-            this.btnDvdAnnulRayons.Location = new System.Drawing.Point(833, 104);
+            this.btnDvdAnnulRayons.Location = new System.Drawing.Point(833, 87);
             this.btnDvdAnnulRayons.Name = "btnDvdAnnulRayons";
             this.btnDvdAnnulRayons.Size = new System.Drawing.Size(22, 22);
             this.btnDvdAnnulRayons.TabIndex = 16;
@@ -877,7 +1069,7 @@ namespace MediaTekDocuments.view
             // 
             // btnDvdAnnulPublics
             // 
-            this.btnDvdAnnulPublics.Location = new System.Drawing.Point(833, 60);
+            this.btnDvdAnnulPublics.Location = new System.Drawing.Point(833, 53);
             this.btnDvdAnnulPublics.Name = "btnDvdAnnulPublics";
             this.btnDvdAnnulPublics.Size = new System.Drawing.Size(22, 22);
             this.btnDvdAnnulPublics.TabIndex = 15;
@@ -926,7 +1118,7 @@ namespace MediaTekDocuments.view
             // cbxDvdRayons
             // 
             this.cbxDvdRayons.FormattingEnabled = true;
-            this.cbxDvdRayons.Location = new System.Drawing.Point(620, 105);
+            this.cbxDvdRayons.Location = new System.Drawing.Point(620, 88);
             this.cbxDvdRayons.Name = "cbxDvdRayons";
             this.cbxDvdRayons.Size = new System.Drawing.Size(207, 21);
             this.cbxDvdRayons.TabIndex = 10;
@@ -936,7 +1128,7 @@ namespace MediaTekDocuments.view
             // 
             this.label39.AutoSize = true;
             this.label39.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label39.Location = new System.Drawing.Point(458, 108);
+            this.label39.Location = new System.Drawing.Point(458, 91);
             this.label39.Name = "label39";
             this.label39.Size = new System.Drawing.Size(153, 13);
             this.label39.TabIndex = 9;
@@ -945,7 +1137,7 @@ namespace MediaTekDocuments.view
             // cbxDvdPublics
             // 
             this.cbxDvdPublics.FormattingEnabled = true;
-            this.cbxDvdPublics.Location = new System.Drawing.Point(620, 60);
+            this.cbxDvdPublics.Location = new System.Drawing.Point(620, 53);
             this.cbxDvdPublics.Name = "cbxDvdPublics";
             this.cbxDvdPublics.Size = new System.Drawing.Size(207, 21);
             this.cbxDvdPublics.TabIndex = 8;
@@ -955,7 +1147,7 @@ namespace MediaTekDocuments.view
             // 
             this.label40.AutoSize = true;
             this.label40.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label40.Location = new System.Drawing.Point(458, 63);
+            this.label40.Location = new System.Drawing.Point(458, 56);
             this.label40.Name = "label40";
             this.label40.Size = new System.Drawing.Size(156, 13);
             this.label40.TabIndex = 7;
@@ -987,7 +1179,7 @@ namespace MediaTekDocuments.view
             this.dgvDvdListe.AllowUserToResizeColumns = false;
             this.dgvDvdListe.AllowUserToResizeRows = false;
             this.dgvDvdListe.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvDvdListe.Location = new System.Drawing.Point(9, 150);
+            this.dgvDvdListe.Location = new System.Drawing.Point(9, 127);
             this.dgvDvdListe.MultiSelect = false;
             this.dgvDvdListe.Name = "dgvDvdListe";
             this.dgvDvdListe.ReadOnly = true;
@@ -1023,7 +1215,7 @@ namespace MediaTekDocuments.view
             this.tabRevues.Location = new System.Drawing.Point(4, 22);
             this.tabRevues.Name = "tabRevues";
             this.tabRevues.Padding = new System.Windows.Forms.Padding(3);
-            this.tabRevues.Size = new System.Drawing.Size(875, 633);
+            this.tabRevues.Size = new System.Drawing.Size(875, 667);
             this.tabRevues.TabIndex = 1;
             this.tabRevues.Text = "Revues";
             this.tabRevues.UseVisualStyleBackColor = true;
@@ -1031,6 +1223,11 @@ namespace MediaTekDocuments.view
             // 
             // grpRevuesInfos
             // 
+            this.grpRevuesInfos.Controls.Add(this.cbxRevueRayonEdit);
+            this.grpRevuesInfos.Controls.Add(this.cbxRevuePublicEdit);
+            this.grpRevuesInfos.Controls.Add(this.cbxRevueGenreEdit);
+            this.grpRevuesInfos.Controls.Add(this.btnAnnulerRevue);
+            this.grpRevuesInfos.Controls.Add(this.btnEnregistrerRevue);
             this.grpRevuesInfos.Controls.Add(this.label57);
             this.grpRevuesInfos.Controls.Add(this.txbRevuesImage);
             this.grpRevuesInfos.Controls.Add(this.txbRevuesRayon);
@@ -1051,10 +1248,52 @@ namespace MediaTekDocuments.view
             this.grpRevuesInfos.Controls.Add(this.label47);
             this.grpRevuesInfos.Location = new System.Drawing.Point(8, 381);
             this.grpRevuesInfos.Name = "grpRevuesInfos";
-            this.grpRevuesInfos.Size = new System.Drawing.Size(859, 245);
+            this.grpRevuesInfos.Size = new System.Drawing.Size(859, 278);
             this.grpRevuesInfos.TabIndex = 20;
             this.grpRevuesInfos.TabStop = false;
             this.grpRevuesInfos.Text = "Informations détaillées";
+            // 
+            // cbxRevueRayonEdit
+            // 
+            this.cbxRevueRayonEdit.FormattingEnabled = true;
+            this.cbxRevueRayonEdit.Location = new System.Drawing.Point(150, 169);
+            this.cbxRevueRayonEdit.Name = "cbxRevueRayonEdit";
+            this.cbxRevueRayonEdit.Size = new System.Drawing.Size(193, 21);
+            this.cbxRevueRayonEdit.TabIndex = 44;
+            // 
+            // cbxRevuePublicEdit
+            // 
+            this.cbxRevuePublicEdit.FormattingEnabled = true;
+            this.cbxRevuePublicEdit.Location = new System.Drawing.Point(150, 144);
+            this.cbxRevuePublicEdit.Name = "cbxRevuePublicEdit";
+            this.cbxRevuePublicEdit.Size = new System.Drawing.Size(193, 21);
+            this.cbxRevuePublicEdit.TabIndex = 43;
+            // 
+            // cbxRevueGenreEdit
+            // 
+            this.cbxRevueGenreEdit.FormattingEnabled = true;
+            this.cbxRevueGenreEdit.Location = new System.Drawing.Point(150, 120);
+            this.cbxRevueGenreEdit.Name = "cbxRevueGenreEdit";
+            this.cbxRevueGenreEdit.Size = new System.Drawing.Size(193, 21);
+            this.cbxRevueGenreEdit.TabIndex = 42;
+            // 
+            // btnAnnulerRevue
+            // 
+            this.btnAnnulerRevue.Location = new System.Drawing.Point(90, 249);
+            this.btnAnnulerRevue.Name = "btnAnnulerRevue";
+            this.btnAnnulerRevue.Size = new System.Drawing.Size(75, 23);
+            this.btnAnnulerRevue.TabIndex = 37;
+            this.btnAnnulerRevue.Text = "Annuler";
+            this.btnAnnulerRevue.UseVisualStyleBackColor = true;
+            // 
+            // btnEnregistrerRevue
+            // 
+            this.btnEnregistrerRevue.Location = new System.Drawing.Point(9, 249);
+            this.btnEnregistrerRevue.Name = "btnEnregistrerRevue";
+            this.btnEnregistrerRevue.Size = new System.Drawing.Size(75, 23);
+            this.btnEnregistrerRevue.TabIndex = 36;
+            this.btnEnregistrerRevue.Text = "Enregistrer";
+            this.btnEnregistrerRevue.UseVisualStyleBackColor = true;
             // 
             // label57
             // 
@@ -1222,6 +1461,9 @@ namespace MediaTekDocuments.view
             // 
             // grpRevuesRecherche
             // 
+            this.grpRevuesRecherche.Controls.Add(this.btnSupprimerRevue);
+            this.grpRevuesRecherche.Controls.Add(this.btnModifierRevue);
+            this.grpRevuesRecherche.Controls.Add(this.btnAjoutRevue);
             this.grpRevuesRecherche.Controls.Add(this.btnRevuesAnnulRayons);
             this.grpRevuesRecherche.Controls.Add(this.btnRevuesAnnulPublics);
             this.grpRevuesRecherche.Controls.Add(this.btnRevuesNumRecherche);
@@ -1244,9 +1486,39 @@ namespace MediaTekDocuments.view
             this.grpRevuesRecherche.TabStop = false;
             this.grpRevuesRecherche.Text = "Recherches";
             // 
+            // btnSupprimerRevue
+            // 
+            this.btnSupprimerRevue.Location = new System.Drawing.Point(171, 333);
+            this.btnSupprimerRevue.Name = "btnSupprimerRevue";
+            this.btnSupprimerRevue.Size = new System.Drawing.Size(75, 23);
+            this.btnSupprimerRevue.TabIndex = 22;
+            this.btnSupprimerRevue.Text = "Supprimer";
+            this.btnSupprimerRevue.UseVisualStyleBackColor = true;
+            this.btnSupprimerRevue.Click += new System.EventHandler(this.btnSupprimerRevue_Click);
+            // 
+            // btnModifierRevue
+            // 
+            this.btnModifierRevue.Location = new System.Drawing.Point(90, 333);
+            this.btnModifierRevue.Name = "btnModifierRevue";
+            this.btnModifierRevue.Size = new System.Drawing.Size(75, 23);
+            this.btnModifierRevue.TabIndex = 21;
+            this.btnModifierRevue.Text = "Modifer";
+            this.btnModifierRevue.UseVisualStyleBackColor = true;
+            this.btnModifierRevue.Click += new System.EventHandler(this.btnModifierRevue_Click);
+            // 
+            // btnAjoutRevue
+            // 
+            this.btnAjoutRevue.Location = new System.Drawing.Point(9, 333);
+            this.btnAjoutRevue.Name = "btnAjoutRevue";
+            this.btnAjoutRevue.Size = new System.Drawing.Size(75, 23);
+            this.btnAjoutRevue.TabIndex = 20;
+            this.btnAjoutRevue.Text = "Ajouter";
+            this.btnAjoutRevue.UseVisualStyleBackColor = true;
+            this.btnAjoutRevue.Click += new System.EventHandler(this.btnAjoutRevue_Click);
+            // 
             // btnRevuesAnnulRayons
             // 
-            this.btnRevuesAnnulRayons.Location = new System.Drawing.Point(833, 104);
+            this.btnRevuesAnnulRayons.Location = new System.Drawing.Point(833, 82);
             this.btnRevuesAnnulRayons.Name = "btnRevuesAnnulRayons";
             this.btnRevuesAnnulRayons.Size = new System.Drawing.Size(22, 22);
             this.btnRevuesAnnulRayons.TabIndex = 16;
@@ -1256,7 +1528,7 @@ namespace MediaTekDocuments.view
             // 
             // btnRevuesAnnulPublics
             // 
-            this.btnRevuesAnnulPublics.Location = new System.Drawing.Point(833, 60);
+            this.btnRevuesAnnulPublics.Location = new System.Drawing.Point(833, 50);
             this.btnRevuesAnnulPublics.Name = "btnRevuesAnnulPublics";
             this.btnRevuesAnnulPublics.Size = new System.Drawing.Size(22, 22);
             this.btnRevuesAnnulPublics.TabIndex = 15;
@@ -1305,7 +1577,7 @@ namespace MediaTekDocuments.view
             // cbxRevuesRayons
             // 
             this.cbxRevuesRayons.FormattingEnabled = true;
-            this.cbxRevuesRayons.Location = new System.Drawing.Point(620, 105);
+            this.cbxRevuesRayons.Location = new System.Drawing.Point(620, 83);
             this.cbxRevuesRayons.Name = "cbxRevuesRayons";
             this.cbxRevuesRayons.Size = new System.Drawing.Size(207, 21);
             this.cbxRevuesRayons.TabIndex = 10;
@@ -1315,7 +1587,7 @@ namespace MediaTekDocuments.view
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(458, 108);
+            this.label4.Location = new System.Drawing.Point(458, 86);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(153, 13);
             this.label4.TabIndex = 9;
@@ -1324,7 +1596,7 @@ namespace MediaTekDocuments.view
             // cbxRevuesPublics
             // 
             this.cbxRevuesPublics.FormattingEnabled = true;
-            this.cbxRevuesPublics.Location = new System.Drawing.Point(620, 60);
+            this.cbxRevuesPublics.Location = new System.Drawing.Point(620, 50);
             this.cbxRevuesPublics.Name = "cbxRevuesPublics";
             this.cbxRevuesPublics.Size = new System.Drawing.Size(207, 21);
             this.cbxRevuesPublics.TabIndex = 8;
@@ -1334,7 +1606,7 @@ namespace MediaTekDocuments.view
             // 
             this.label32.AutoSize = true;
             this.label32.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label32.Location = new System.Drawing.Point(458, 63);
+            this.label32.Location = new System.Drawing.Point(458, 53);
             this.label32.Name = "label32";
             this.label32.Size = new System.Drawing.Size(156, 13);
             this.label32.TabIndex = 7;
@@ -1366,7 +1638,7 @@ namespace MediaTekDocuments.view
             this.dgvRevuesListe.AllowUserToResizeColumns = false;
             this.dgvRevuesListe.AllowUserToResizeRows = false;
             this.dgvRevuesListe.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvRevuesListe.Location = new System.Drawing.Point(9, 150);
+            this.dgvRevuesListe.Location = new System.Drawing.Point(9, 124);
             this.dgvRevuesListe.MultiSelect = false;
             this.dgvRevuesListe.Name = "dgvRevuesListe";
             this.dgvRevuesListe.ReadOnly = true;
@@ -1401,7 +1673,7 @@ namespace MediaTekDocuments.view
             this.tabReceptionRevue.Controls.Add(this.grpReceptionRevue);
             this.tabReceptionRevue.Location = new System.Drawing.Point(4, 22);
             this.tabReceptionRevue.Name = "tabReceptionRevue";
-            this.tabReceptionRevue.Size = new System.Drawing.Size(875, 633);
+            this.tabReceptionRevue.Size = new System.Drawing.Size(875, 667);
             this.tabReceptionRevue.TabIndex = 4;
             this.tabReceptionRevue.Text = "Parutions des revues";
             this.tabReceptionRevue.UseVisualStyleBackColor = true;
@@ -1780,7 +2052,7 @@ namespace MediaTekDocuments.view
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(883, 659);
+            this.ClientSize = new System.Drawing.Size(883, 693);
             this.Controls.Add(this.tabOngletsApplication);
             this.Name = "FrmMediatek";
             this.Text = "Gestion des documents de la médiathèque";
@@ -1970,6 +2242,30 @@ namespace MediaTekDocuments.view
         private System.Windows.Forms.Label label57;
         private System.Windows.Forms.Label label58;
         private System.Windows.Forms.Label label59;
+        private System.Windows.Forms.Button btnAjoutDvd;
+        private System.Windows.Forms.Button btnModifierDvd;
+        private System.Windows.Forms.Button btnSupprimerLivre;
+        private System.Windows.Forms.Button btnModifierLivre;
+        private System.Windows.Forms.Button btnAjoutLivre;
+        private System.Windows.Forms.Button btnSupprimerDvd;
+        private System.Windows.Forms.Button btnSupprimerRevue;
+        private System.Windows.Forms.Button btnModifierRevue;
+        private System.Windows.Forms.Button btnAjoutRevue;
+        private System.Windows.Forms.Button btnAnnulerLivre;
+        private System.Windows.Forms.Button btnEnregistrerLivre;
+        private System.Windows.Forms.Button btnAnnulerDvd;
+        private System.Windows.Forms.Button btnEnregistrerDvd;
+        private System.Windows.Forms.Button btnAnnulerRevue;
+        private System.Windows.Forms.Button btnEnregistrerRevue;
+        private System.Windows.Forms.ComboBox cbxLivreRayonEdit;
+        private System.Windows.Forms.ComboBox cbxLivrePublicEdit;
+        private System.Windows.Forms.ComboBox cbxLivreGenreEdit;
+        private System.Windows.Forms.ComboBox cbxDvdRayonEdit;
+        private System.Windows.Forms.ComboBox cbxDvdPublicEdit;
+        private System.Windows.Forms.ComboBox cbxDvdGenreEdit;
+        private System.Windows.Forms.ComboBox cbxRevueRayonEdit;
+        private System.Windows.Forms.ComboBox cbxRevuePublicEdit;
+        private System.Windows.Forms.ComboBox cbxRevueGenreEdit;
     }
 }
 

@@ -20,6 +20,13 @@ namespace MediaTekDocuments.view
         private readonly BindingSource bdgGenres = new BindingSource();
         private readonly BindingSource bdgPublics = new BindingSource();
         private readonly BindingSource bdgRayons = new BindingSource();
+        private readonly BindingSource bdgGenresEdit = new BindingSource();
+        private readonly BindingSource bdgPublicsEdit = new BindingSource();
+        private readonly BindingSource bdgRayonsEdit = new BindingSource();
+
+        private bool modeAjoutLivre = false;
+        private bool modeAjoutDvd = false;
+        private bool modeAjoutRevue = false;
 
         /// <summary>
         /// Constructeur : création du contrôleur lié à ce formulaire
@@ -40,10 +47,8 @@ namespace MediaTekDocuments.view
         {
             bdg.DataSource = lesCategories;
             cbx.DataSource = bdg;
-            if (cbx.Items.Count > 0)
-            {
-                cbx.SelectedIndex = -1;
-            }
+            cbx.DisplayMember = "Libelle";
+            cbx.ValueMember = "Id";
         }
         #endregion
 
@@ -59,10 +64,15 @@ namespace MediaTekDocuments.view
         /// <param name="e"></param>
         private void TabLivres_Enter(object sender, EventArgs e)
         {
+            ActiverModificationLivre(false, null);
+
             lesLivres = controller.GetAllLivres();
             RemplirComboCategorie(controller.GetAllGenres(), bdgGenres, cbxLivresGenres);
             RemplirComboCategorie(controller.GetAllPublics(), bdgPublics, cbxLivresPublics);
             RemplirComboCategorie(controller.GetAllRayons(), bdgRayons, cbxLivresRayons);
+            RemplirComboCategorie(controller.GetAllGenres(), bdgGenresEdit, cbxLivreGenreEdit);
+            RemplirComboCategorie(controller.GetAllPublics(), bdgPublicsEdit, cbxLivrePublicEdit);
+            RemplirComboCategorie(controller.GetAllRayons(), bdgRayonsEdit, cbxLivreRayonEdit);
             RemplirLivresListeComplete();
         }
 
@@ -172,6 +182,45 @@ namespace MediaTekDocuments.view
             }
         }
 
+
+        /// <summary>
+        /// Activer les modifications du livre sélectionné
+        /// </summary>
+        /// <param name="modifEnCours">modification en cours</param>
+        private void ActiverModificationLivre(bool modifEnCours, Livre livre)
+        {
+            txbLivresAuteur.ReadOnly = !modifEnCours;
+            txbLivresCollection.ReadOnly = !modifEnCours;
+            txbLivresImage.ReadOnly = !modifEnCours;
+            txbLivresIsbn.ReadOnly = !modifEnCours;
+            txbLivresNumero.Enabled = false;
+            txbLivresGenre.ReadOnly = !modifEnCours;
+            txbLivresPublic.ReadOnly = !modifEnCours;
+            txbLivresRayon.ReadOnly = !modifEnCours;
+            txbLivresTitre.ReadOnly = !modifEnCours;
+            btnEnregistrerLivre.Visible = modifEnCours;
+            btnAnnulerLivre.Visible = modifEnCours;
+            cbxLivreGenreEdit.Visible = modifEnCours;
+            cbxLivrePublicEdit.Visible = modifEnCours;
+            cbxLivreRayonEdit.Visible = modifEnCours;
+            txbLivresPublic.Visible = !modifEnCours;
+            txbLivresGenre.Visible = !modifEnCours;
+            txbLivresRayon.Visible = !modifEnCours;
+            if(livre != null)
+            {
+                cbxLivreGenreEdit.SelectedValue = livre.IdGenre;
+                cbxLivrePublicEdit.SelectedValue = livre.IdPublic;
+                cbxLivreRayonEdit.SelectedValue = livre.IdRayon;
+
+            }
+            else
+            {
+                cbxLivreGenreEdit.SelectedValue = "";
+                cbxLivrePublicEdit.SelectedValue = "";
+                cbxLivreRayonEdit.SelectedValue = "";
+            }
+        }
+
         /// <summary>
         /// Vide les zones d'affichage des informations du livre
         /// </summary>
@@ -258,6 +307,8 @@ namespace MediaTekDocuments.view
             {
                 try
                 {
+                    this.grpLivresInfos.Text = "Informations détaillées";
+                    ActiverModificationLivre(false, null);
                     Livre livre = (Livre)bdgLivresListe.List[bdgLivresListe.Position];
                     AfficheLivresInfos(livre);
                 }
@@ -374,10 +425,14 @@ namespace MediaTekDocuments.view
         /// <param name="e"></param>
         private void tabDvd_Enter(object sender, EventArgs e)
         {
+            ActiverModificationDvd(false, null);
             lesDvd = controller.GetAllDvd();
             RemplirComboCategorie(controller.GetAllGenres(), bdgGenres, cbxDvdGenres);
             RemplirComboCategorie(controller.GetAllPublics(), bdgPublics, cbxDvdPublics);
             RemplirComboCategorie(controller.GetAllRayons(), bdgRayons, cbxDvdRayons);
+            RemplirComboCategorie(controller.GetAllGenres(), bdgGenresEdit, cbxDvdGenreEdit);
+            RemplirComboCategorie(controller.GetAllPublics(), bdgPublicsEdit, cbxDvdPublicEdit);
+            RemplirComboCategorie(controller.GetAllRayons(), bdgRayonsEdit, cbxDvdRayonEdit);
             RemplirDvdListeComplete();
         }
 
@@ -488,6 +543,44 @@ namespace MediaTekDocuments.view
         }
 
         /// <summary>
+        /// Activer les modifications du dvd sélectionné
+        /// </summary>
+        /// <param name="modifEnCours">modification en cours</param>
+        private void ActiverModificationDvd(bool modifEnCours, Dvd dvd)
+        {
+            txbDvdRealisateur.ReadOnly = !modifEnCours;
+            txbDvdSynopsis.ReadOnly = !modifEnCours;
+            txbDvdImage.ReadOnly = !modifEnCours;
+            txbDvdDuree.ReadOnly = !modifEnCours;
+            txbDvdNumero.Enabled = !modifEnCours;
+            txbDvdGenre.ReadOnly = !modifEnCours;
+            txbDvdPublic.ReadOnly = !modifEnCours;
+            txbDvdRayon.ReadOnly = !modifEnCours;
+            txbDvdGenre.Visible = !modifEnCours;
+            txbDvdPublic.Visible = !modifEnCours;
+            txbDvdRayon.Visible = !modifEnCours;
+            txbDvdTitre.ReadOnly = !modifEnCours;
+            btnEnregistrerDvd.Visible = modifEnCours;
+            btnAnnulerDvd.Visible = modifEnCours;
+            cbxDvdGenreEdit.Visible = modifEnCours;
+            cbxDvdPublicEdit.Visible = modifEnCours;
+            cbxDvdRayonEdit.Visible = modifEnCours;
+            if (dvd != null)
+            {
+                cbxDvdGenreEdit.SelectedValue = dvd.IdGenre;
+                cbxDvdPublicEdit.SelectedValue = dvd.IdPublic;
+                cbxDvdRayonEdit.SelectedValue = dvd.IdRayon;
+            } 
+            else
+            {
+                cbxDvdGenreEdit.SelectedValue = "";
+                cbxDvdPublicEdit.SelectedValue = "";
+                cbxDvdRayonEdit.SelectedValue = "";
+            }
+
+        }
+
+        /// <summary>
         /// Vide les zones d'affichage des informations du dvd
         /// </summary>
         private void VideDvdInfos()
@@ -573,6 +666,8 @@ namespace MediaTekDocuments.view
             {
                 try
                 {
+                    this.grpDvdInfos.Text = "Informations détaillées";
+                    ActiverModificationDvd(false, null);
                     Dvd dvd = (Dvd)bdgDvdListe.List[bdgDvdListe.Position];
                     AfficheDvdInfos(dvd);
                 }
@@ -689,10 +784,14 @@ namespace MediaTekDocuments.view
         /// <param name="e"></param>
         private void tabRevues_Enter(object sender, EventArgs e)
         {
+            ActiverModificationRevue(false, null);
             lesRevues = controller.GetAllRevues();
             RemplirComboCategorie(controller.GetAllGenres(), bdgGenres, cbxRevuesGenres);
             RemplirComboCategorie(controller.GetAllPublics(), bdgPublics, cbxRevuesPublics);
             RemplirComboCategorie(controller.GetAllRayons(), bdgRayons, cbxRevuesRayons);
+            RemplirComboCategorie(controller.GetAllGenres(), bdgGenresEdit, cbxRevueGenreEdit);
+            RemplirComboCategorie(controller.GetAllPublics(), bdgPublicsEdit, cbxRevuePublicEdit);
+            RemplirComboCategorie(controller.GetAllRayons(), bdgRayonsEdit, cbxRevueRayonEdit);
             RemplirRevuesListeComplete();
         }
 
@@ -780,7 +879,7 @@ namespace MediaTekDocuments.view
         /// </summary>
         /// <param name="revue">la revue</param>
         private void AfficheRevuesInfos(Revue revue)
-        {
+        { 
             txbRevuesPeriodicite.Text = revue.Periodicite;
             txbRevuesImage.Text = revue.Image;
             txbRevuesDateMiseADispo.Text = revue.DelaiMiseADispo.ToString();
@@ -797,6 +896,42 @@ namespace MediaTekDocuments.view
             catch
             {
                 pcbRevuesImage.Image = null;
+            }
+        }
+        
+        /// <summary>
+        /// Activer modification des informations de la revue sélectionné
+        /// </summary>
+        /// <param name="modifEnCours">modification en cours</param>
+        private void ActiverModificationRevue(bool modifEnCours, Revue revue)
+        {
+            txbRevuesPeriodicite.ReadOnly = !modifEnCours;
+            txbRevuesImage.ReadOnly = !modifEnCours;
+            txbRevuesDateMiseADispo.ReadOnly = !modifEnCours;
+            txbRevuesNumero.Enabled = !modifEnCours;
+            txbRevuesGenre.ReadOnly = !modifEnCours;
+            txbRevuesPublic.ReadOnly = !modifEnCours;
+            txbRevuesRayon.ReadOnly = !modifEnCours;
+            txbRevuesGenre.Visible = !modifEnCours;
+            txbRevuesPublic.Visible = !modifEnCours;
+            txbRevuesRayon.Visible = !modifEnCours;
+            txbRevuesTitre.ReadOnly = !modifEnCours;
+            btnEnregistrerRevue.Visible = modifEnCours;
+            btnAnnulerRevue.Visible = modifEnCours;
+            cbxRevueGenreEdit.Visible = modifEnCours;
+            cbxRevuePublicEdit.Visible = modifEnCours;
+            cbxRevueRayonEdit.Visible = modifEnCours;
+            if (revue != null)
+            {
+                cbxRevueGenreEdit.SelectedValue = revue.IdGenre;
+                cbxRevuePublicEdit.SelectedValue = revue.IdPublic;
+                cbxRevueRayonEdit.SelectedValue = revue.IdRayon;
+            }
+            else
+            {
+                cbxRevueGenreEdit.SelectedValue = "";
+                cbxRevuePublicEdit.SelectedValue = "";
+                cbxRevueRayonEdit.SelectedValue = "";
             }
         }
 
@@ -885,6 +1020,8 @@ namespace MediaTekDocuments.view
             {
                 try
                 {
+                    this.grpRevuesInfos.Text = "Informations détaillées";
+                    ActiverModificationRevue(false, null);
                     Revue revue = (Revue)bdgRevuesListe.List[bdgRevuesListe.Position];
                     AfficheRevuesInfos(revue);
                 }
@@ -1239,5 +1376,206 @@ namespace MediaTekDocuments.view
             }
         }
         #endregion
+
+
+        private void btnAjoutRevue_Click(object sender, EventArgs e)
+        {
+            VideRevuesInfos();
+            modeAjoutRevue = true;
+            this.grpRevuesInfos.Text = "Ajouter une revue";
+            ActiverModificationRevue(true, null);
+            String id = Guid.NewGuid().ToString("N").Substring(0, 10);
+            txbRevuesNumero.Text = id;
+        }
+
+        private void btnAjoutLivre_Click(object sender, EventArgs e)
+        {
+            VideLivresInfos();
+            modeAjoutLivre = true;
+            this.grpLivresInfos.Text = "Ajouter un livre";
+            ActiverModificationLivre(true, null);
+            String id = Guid.NewGuid().ToString("N").Substring(0,10);
+            txbLivresNumero.Text = id;
+        }
+
+        private void btnAjoutDvd_Click(object sender, EventArgs e)
+        {
+            VideDvdInfos();
+            modeAjoutDvd = true;
+            this.grpDvdInfos.Text = "Ajouter un dvd";
+            ActiverModificationDvd(true, null);
+            String id = Guid.NewGuid().ToString("N").Substring(0, 10);
+            txbDvdNumero.Text = id;
+        }
+
+        private void btnModifierLivre_Click(object sender, EventArgs e)
+        {
+            if (dgvLivresListe.SelectedRows.Count > 0)
+            {
+                modeAjoutLivre = false;
+                this.grpLivresInfos.Text = "Modifier un livre";
+                Livre livre = (Livre)bdgLivresListe.List[bdgLivresListe.Position];
+                AfficheLivresInfos(livre);
+                ActiverModificationLivre(true, livre);
+            }
+            else
+            {
+                MessageBox.Show("Une ligne doit être sélectionnée.", titreFenetreInformation);
+            }
+        }
+
+        private void btnModifierDvd_Click(object sender, EventArgs e)
+        {
+            if (dgvDvdListe.SelectedRows.Count > 0)
+            {
+                modeAjoutDvd = false;
+                this.grpDvdInfos.Text = "Modifier un dvd";
+                Dvd dvd = (Dvd)bdgDvdListe.List[bdgDvdListe.Position];
+                AfficheDvdInfos(dvd);
+                ActiverModificationDvd(true, dvd);
+            }
+            else
+            {
+                MessageBox.Show("Une ligne doit être sélectionnée.", titreFenetreInformation);
+            }
+        }
+
+        private void btnModifierRevue_Click(object sender, EventArgs e)
+        {
+            if (dgvRevuesListe.SelectedRows.Count > 0)
+            {
+                modeAjoutRevue = false;
+                this.grpRevuesInfos.Text = "Modifier une revue";
+                Revue revue = (Revue)bdgRevuesListe.List[bdgRevuesListe.Position];
+                AfficheRevuesInfos(revue);
+                ActiverModificationRevue(true, revue);
+            }
+            else
+            {
+                MessageBox.Show("Une ligne doit être sélectionnée.", titreFenetreInformation);
+            }
+        }
+
+
+        /// <summary>
+        /// Titre des fenêtres d'information
+        /// </summary>
+        private readonly String titreFenetreInformation = "Information";
+
+        private void btnSupprimerRevue_Click(object sender, EventArgs e)
+        {
+            if (dgvRevuesListe.SelectedRows.Count > 0)
+            {
+                Revue revue = (Revue)bdgRevuesListe.List[bdgRevuesListe.Position];
+                if (MessageBox.Show("Voulez-vous vraiment supprimer la revue " + revue.Titre + " ?", "Confirmation de suppression", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                {
+                    bool ok = controller.SupprimerRevue(revue);
+                    if (ok)
+                    {
+                        lesRevues = controller.GetAllRevues();
+                        RemplirRevuesListeComplete();
+                        MessageBox.Show("Revue supprimée");
+                    }
+                    else
+                    {
+                        MessageBox.Show("Impossible de supprimer la revue. Vérifiez qu'elle n'est pas utilisée dans des exemplaires ou commandes.");
+                    }
+                }
+            }
+            else
+            {
+                MessageBox.Show("Une ligne doit être sélectionnée.", titreFenetreInformation);
+            }
+        }
+
+        private void btnSupprimerDvd_Click(object sender, EventArgs e)
+        {
+            if (dgvDvdListe.SelectedRows.Count > 0)
+            {
+                Dvd dvd = (Dvd)bdgDvdListe.List[bdgDvdListe.Position];
+                if (MessageBox.Show("Voulez-vous vraiment supprimer le Dvd " + dvd.Titre + " ?", "Confirmation de suppression", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                {
+                    bool ok = controller.SupprimerDvd(dvd);
+                    if (ok)
+                    {
+                        lesDvd = controller.GetAllDvd();
+                        RemplirDvdListeComplete();
+                        MessageBox.Show("Dvd supprimé");
+                    }
+                    else
+                    {
+                        MessageBox.Show("Impossible de supprimer le dvd. Vérifiez qu'il n'est pas utilisé dans des exemplaires ou commandes.");
+                    }
+                }
+            }
+            else
+            {
+                MessageBox.Show("Une ligne doit être sélectionnée.", titreFenetreInformation);
+            }
+
+        }
+
+        private void btnSupprimerLivre_Click(object sender, EventArgs e)
+        {
+            if (dgvLivresListe.SelectedRows.Count > 0)
+            {
+                Livre livre = (Livre)bdgLivresListe.List[bdgLivresListe.Position];
+                if (MessageBox.Show("Voulez-vous vraiment supprimer le livre " + livre.Titre + " ?", "Confirmation de suppression", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                {
+                    bool ok = controller.SupprimerLivre(livre);
+                    if (ok)
+                    {
+                        lesLivres = controller.GetAllLivres();
+                        RemplirLivresListeComplete();
+                        MessageBox.Show("Livre supprimé");
+                    }
+                    else
+                    {
+                        MessageBox.Show("Impossible de supprimer le livre. Vérifiez qu'il n'est pas utilisé dans des exemplaires ou commandes.");
+                    }
+                }
+            }
+            else
+            {
+                MessageBox.Show("Une ligne doit être sélectionnée.", titreFenetreInformation);
+            }
+        }
+
+        private void btnEnregistrerLivre_Click(object sender, EventArgs e)
+        {
+            string id = txbLivresNumero.Text;
+            string titre = txbLivresTitre.Text;
+            string image = txbLivresImage.Text;
+            string isbn = txbLivresIsbn.Text;
+            string auteur = txbLivresAuteur.Text;
+            string collection = txbLivresCollection.Text;
+
+            string idGenre = cbxLivreGenreEdit.SelectedValue.ToString();
+            string idPublic = cbxLivrePublicEdit.SelectedValue.ToString();
+            string idRayon = cbxLivreRayonEdit.SelectedValue.ToString();
+            
+            Livre livre = new Livre(id,titre,image,isbn,auteur,collection,idGenre,"",idPublic,"",idRayon,"");
+            bool ok;
+
+            if (modeAjoutLivre)
+            {
+                ok = controller.CreerLivre(livre);
+            }
+            else
+            {
+                ok = controller.ModifierLivre(livre);
+            }
+
+            if (ok)
+            {
+                lesLivres = controller.GetAllLivres();
+                RemplirLivresListeComplete();
+                ActiverModificationLivre(false, null);
+            }
+            else
+            {
+                MessageBox.Show("Erreur lors de l'enregistrement");
+            }
+        }
     }
 }
