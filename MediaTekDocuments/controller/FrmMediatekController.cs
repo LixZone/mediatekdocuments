@@ -1,6 +1,8 @@
 ﻿using System.Collections.Generic;
 using MediaTekDocuments.model;
 using MediaTekDocuments.dal;
+using System;
+using System.Linq;
 
 namespace MediaTekDocuments.controller
 {
@@ -74,6 +76,34 @@ namespace MediaTekDocuments.controller
         public List<Categorie> GetAllPublics()
         {
             return access.GetAllPublics();
+        }
+
+        /// <summary>
+        /// getter sur les suivis
+        /// </summary>
+        /// <returns>Liste d'objets Suivi</returns>
+        public List<Categorie> GetAllSuivis()
+        {
+            return access.GetAllSuivis();
+        }
+
+        /// <summary>
+        /// getter sur les commandes
+        /// </summary>
+        /// <returns>Liste d'objets Commande</returns>
+        public List<CommandeDocument> GetAllCommandes()
+        {
+            return access.GetAllCommandes();
+        }
+
+
+        /// <summary>
+        /// getter sur les abonnements
+        /// </summary>
+        /// <returns>Liste d'objets Abonnement</returns>
+        public List<Abonnement> GetAllAbonnements()
+        {
+            return access.GetAllAbonnements();
         }
 
 
@@ -187,5 +217,77 @@ namespace MediaTekDocuments.controller
             return access.SupprimerDocument(revue.Id, "revue");
         }
 
+        /// <summary>
+        /// Crée une commande livre dans la bdd
+        /// </summary>
+        /// <param name="livre">L'objet commande document concerné</param>
+        /// <returns>True si la création a pu se faire</returns>
+        public bool CreerCommandeLivre(CommandeDocument livre)
+        {
+            return access.AjouterCommande(livre, "livre");
+        }
+
+        /// <summary>
+        /// Crée une commande dvd dans la bdd
+        /// </summary>
+        /// <param name="dvd">L'objet commande document concerné</param>
+        /// <returns>True si la création a pu se faire</returns>
+        public bool CreerCommandeDvd(CommandeDocument dvd)
+        {
+            return access.AjouterCommande(dvd, "dvd");
+        }
+
+        /// <summary>
+        /// Crée un abonnement revue dans la bdd
+        /// </summary>
+        /// <param name="revue">L'objet Abonnement concerné</param>
+        /// <returns>True si la création a pu se faire</returns>
+        public bool CreerCommandeRevue(Abonnement revue)
+        {
+            return access.AjouterAbonnement(revue);
+        }
+
+        /// <summary>
+        /// Modifier le suivi d'une commande dans la bdd
+        /// </summary>
+        /// <param name="idCommande">L'objet idCommande concerné</param>
+        /// <param name="nouveauSuivi">L'objet suivi concerné</param>
+        /// <returns>True si la création a pu se faire</returns>
+        public bool ModifierSuiviCommande(string idCommande, string nouveauSuivi)
+        {
+            return access.ModifierSuiviCommande(idCommande, nouveauSuivi);
+        }
+
+        /// <summary>
+        /// Supprimer une commande dans la bdd
+        /// </summary>
+        /// <param name="commande">L'objet commande concerné</param>
+        /// <returns>True si la suppression a pu se faire</returns>
+        public bool SupprimerCommande(CommandeDocument commande)
+        {
+            return access.SupprimerCommande(commande);
+        }
+
+        /// <summary>
+        /// Supprimer un abonnement dans la bdd
+        /// </summary>
+        /// <param name="commande">L'objet commande concerné</param>
+        /// <returns>True si la suppression a pu se faire</returns>
+        public bool SupprimerAbonnement(Abonnement commande)
+        {
+            return access.SupprimerAbonnement(commande);
+        }
+
+        public List<Abonnement> GetAbonnementsFinProche()
+        {
+            List<Abonnement> abonnements = GetAllAbonnements();
+
+            DateTime aujourdHui = DateTime.Now;
+            DateTime limite = aujourdHui.AddDays(30);
+
+            return abonnements.Where(a => a.DateFinAbonnement >= aujourdHui && a.DateFinAbonnement <= limite)
+                .OrderBy(a => a.DateFinAbonnement)
+                .ToList();
+        }
     }
 }

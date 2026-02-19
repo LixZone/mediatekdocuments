@@ -202,6 +202,9 @@ namespace MediaTekDocuments.view
             this.label53 = new System.Windows.Forms.Label();
             this.label54 = new System.Windows.Forms.Label();
             this.btnReceptionRechercher = new System.Windows.Forms.Button();
+            this.btnCommandesLivre = new System.Windows.Forms.Button();
+            this.btnCommandesDvd = new System.Windows.Forms.Button();
+            this.btnCommandesRevue = new System.Windows.Forms.Button();
             this.tabOngletsApplication.SuspendLayout();
             this.tabLivres.SuspendLayout();
             this.grpLivresInfos.SuspendLayout();
@@ -520,6 +523,7 @@ namespace MediaTekDocuments.view
             // 
             // grpLivresRecherche
             // 
+            this.grpLivresRecherche.Controls.Add(this.btnCommandesLivre);
             this.grpLivresRecherche.Controls.Add(this.btnSupprimerLivre);
             this.grpLivresRecherche.Controls.Add(this.btnModifierLivre);
             this.grpLivresRecherche.Controls.Add(this.btnAjoutLivre);
@@ -1002,6 +1006,7 @@ namespace MediaTekDocuments.view
             // 
             // grpDvdRecherche
             // 
+            this.grpDvdRecherche.Controls.Add(this.btnCommandesDvd);
             this.grpDvdRecherche.Controls.Add(this.btnSupprimerDvd);
             this.grpDvdRecherche.Controls.Add(this.btnModifierDvd);
             this.grpDvdRecherche.Controls.Add(this.btnAjoutDvd);
@@ -1461,6 +1466,7 @@ namespace MediaTekDocuments.view
             // 
             // grpRevuesRecherche
             // 
+            this.grpRevuesRecherche.Controls.Add(this.btnCommandesRevue);
             this.grpRevuesRecherche.Controls.Add(this.btnSupprimerRevue);
             this.grpRevuesRecherche.Controls.Add(this.btnModifierRevue);
             this.grpRevuesRecherche.Controls.Add(this.btnAjoutRevue);
@@ -2048,6 +2054,36 @@ namespace MediaTekDocuments.view
             this.btnReceptionRechercher.UseVisualStyleBackColor = true;
             this.btnReceptionRechercher.Click += new System.EventHandler(this.btnReceptionRechercher_Click);
             // 
+            // btnCommandesLivre
+            // 
+            this.btnCommandesLivre.Location = new System.Drawing.Point(252, 329);
+            this.btnCommandesLivre.Name = "btnCommandesLivre";
+            this.btnCommandesLivre.Size = new System.Drawing.Size(75, 23);
+            this.btnCommandesLivre.TabIndex = 23;
+            this.btnCommandesLivre.Text = "Commandes";
+            this.btnCommandesLivre.UseVisualStyleBackColor = true;
+            this.btnCommandesLivre.Click += new System.EventHandler(this.btnCommandesLivre_Click);
+            // 
+            // btnCommandesDvd
+            // 
+            this.btnCommandesDvd.Location = new System.Drawing.Point(252, 333);
+            this.btnCommandesDvd.Name = "btnCommandesDvd";
+            this.btnCommandesDvd.Size = new System.Drawing.Size(75, 23);
+            this.btnCommandesDvd.TabIndex = 24;
+            this.btnCommandesDvd.Text = "Commandes";
+            this.btnCommandesDvd.UseVisualStyleBackColor = true;
+            this.btnCommandesDvd.Click += new System.EventHandler(this.btnCommandesDvd_Click);
+            // 
+            // btnCommandesRevue
+            // 
+            this.btnCommandesRevue.Location = new System.Drawing.Point(252, 333);
+            this.btnCommandesRevue.Name = "btnCommandesRevue";
+            this.btnCommandesRevue.Size = new System.Drawing.Size(75, 23);
+            this.btnCommandesRevue.TabIndex = 24;
+            this.btnCommandesRevue.Text = "Commandes";
+            this.btnCommandesRevue.UseVisualStyleBackColor = true;
+            this.btnCommandesRevue.Click += new System.EventHandler(this.btnCommandesRevue_Click);
+            // 
             // FrmMediatek
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -2266,6 +2302,9 @@ namespace MediaTekDocuments.view
         private System.Windows.Forms.ComboBox cbxRevueRayonEdit;
         private System.Windows.Forms.ComboBox cbxRevuePublicEdit;
         private System.Windows.Forms.ComboBox cbxRevueGenreEdit;
+        private System.Windows.Forms.Button btnCommandesLivre;
+        private System.Windows.Forms.Button btnCommandesDvd;
+        private System.Windows.Forms.Button btnCommandesRevue;
     }
 }
 

@@ -35,6 +35,21 @@ namespace MediaTekDocuments.view
         {
             InitializeComponent();
             this.controller = new FrmMediatekController();
+
+            List<Abonnement> alertes = controller.GetAbonnementsFinProche();
+
+            if (alertes.Count > 0)
+            {
+                string message = "Abonnements à renouveler :\n\n";
+
+                foreach (Abonnement abo in alertes)
+                {
+                    message += abo.IdRevue + " - fin le " + abo.DateFinAbonnement.ToString("dd/MM/yyyy") + "\n";
+                }
+
+                MessageBox.Show(message, "Alerte abonnements");
+            }
+            
         }
 
         /// <summary>
@@ -1576,6 +1591,28 @@ namespace MediaTekDocuments.view
             {
                 MessageBox.Show("Erreur lors de l'enregistrement");
             }
+        }
+
+        private void btnCommandesLivre_Click(object sender, EventArgs e)
+        {
+            FrmCommande frm = new FrmCommande();
+            frm.lesLivres = lesLivres;
+            frm.ShowDialog();
+        }
+
+        private void btnCommandesDvd_Click(object sender, EventArgs e)
+        {
+                FrmCommandeDvd frm = new FrmCommandeDvd();
+                frm.lesDvds = lesDvd;
+                frm.ShowDialog();
+        }
+
+        private void btnCommandesRevue_Click(object sender, EventArgs e)
+        {
+
+                FrmCommandeRevue frm = new FrmCommandeRevue();
+                frm.lesRevues = lesRevues;
+                frm.ShowDialog();
         }
     }
 }

@@ -103,6 +103,16 @@ namespace MediaTekDocuments.dal
             IEnumerable<Public> lesPublics = TraitementRecup<Public>(GET, "public", null);
             return new List<Categorie>(lesPublics);
         }
+        
+        /// <summary>
+        /// Retourne toutes les catégories de suivis à partir de la BDD
+        /// </summary>
+        /// <returns>Liste d'objets Suivi</returns>
+        public List<Categorie> GetAllSuivis()
+        {
+            IEnumerable<Suivi> lesSuivis = TraitementRecup<Suivi>(GET, "suivi", null);
+            return new List<Categorie>(lesSuivis);
+        }
 
         /// <summary>
         /// Retourne toutes les livres à partir de la BDD
@@ -134,6 +144,50 @@ namespace MediaTekDocuments.dal
             return lesRevues;
         }
 
+        /// <summary>
+        /// Retourne toutes les commandes à partir de la BDD
+        /// </summary>
+        /// <returns>Liste d'objets commandes</returns>
+        public List<CommandeDocument> GetAllCommandes()
+        {
+            List<CommandeDocument> resultat = new List<CommandeDocument>();
+            List<Categorie> lesSuivis = GetAllSuivis();
+            List<Commande> lesCommandes = TraitementRecup<Commande>(GET, "commande", null);
+            List<CommandeDocument> lesCommandeDocuments = TraitementRecup<CommandeDocument>(GET, "commandedocument", null);
+            for (int i = 0; i < lesCommandeDocuments.Count; i++) {
+                Commande cmd = lesCommandes.Find(c => c.Id == lesCommandeDocuments[i].Id);
+                if (cmd != null)
+                {
+                    lesCommandeDocuments[i].DateCommande = cmd.DateCommande;
+                    lesCommandeDocuments[i].Montant = cmd.Montant;
+                    lesCommandeDocuments[i].Suivi = lesSuivis.Find(s => s.Id == lesCommandeDocuments[i].IdSuivi).Libelle;
+                    resultat.Add(lesCommandeDocuments[i]);
+                }
+            }
+            return resultat;
+        }
+
+        /// <summary>
+        /// Retourne tous les abonnements à partir de la BDD
+        /// </summary>
+        /// <returns>Liste d'objets abonnement</returns>
+        public List<Abonnement> GetAllAbonnements()
+        {
+            List<Abonnement> resultat = new List<Abonnement>();
+            List<Commande> lesCommandes = TraitementRecup<Commande>(GET, "commande", null);
+            List<Abonnement> lesAbonnements = TraitementRecup<Abonnement>(GET, "abonnement", null);
+            for (int i = 0; i < lesAbonnements.Count; i++)
+            {
+                Commande cmd = lesCommandes.Find(c => c.Id == lesAbonnements[i].Id);
+                if (cmd != null)
+                {
+                    lesAbonnements[i].DateCommande = cmd.DateCommande;
+                    lesAbonnements[i].Montant = cmd.Montant;
+                    resultat.Add(lesAbonnements[i]);
+                }
+            }
+            return resultat;
+        }
 
         /// <summary>
         /// Retourne les exemplaires d'une revue
@@ -340,6 +394,158 @@ namespace MediaTekDocuments.dal
                 Console.WriteLine(e.Message);
                 return false;
             }
+        }
+
+        public bool AjouterCommande(CommandeDocument commande, string type)
+        {
+            try
+            {
+                string jsonCommande = JsonConvert.SerializeObject(new
+                {
+                    id = commande.Id,
+                    dateCommande = commande.DateCommande,
+                    montant = commande.Montant
+                });
+                var resCommande = TraitementRecup<Commande>(POST, "commande", "champs=" + jsonCommande);
+                if (resCommande == null) return false;
+
+                switch (type.ToLower())
+                {
+                    case "livre":
+                        string jsonCommandeDocumentLivre = JsonConvert.SerializeObject(new
+                        {
+                            id = commande.Id,
+                            nbExemplaire = commande.NbExemplaire,
+                            idLivreDvd = commande.IdLivreDvd,
+                            idSuivi = commande.IdSuivi
+                        });
+                        return TraitementRecup<CommandeDocument>(POST, "commandedocument", "champs=" + jsonCommandeDocumentLivre) != null;
+
+                    case "dvd":
+                        string jsonCommandeDocumentDvd = JsonConvert.SerializeObject(new
+                        {
+                            id = commande.Id,
+                            nbExemplaire = commande.NbExemplaire,
+                            idLivreDvd = commande.IdLivreDvd,
+                            idSuivi = commande.IdSuivi
+                        });
+
+                        return TraitementRecup<CommandeDocument>(POST, "commandedocument", "champs=" + jsonCommandeDocumentDvd) != null;
+
+                    default:
+                        return false;
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+                return false;
+            }
+        }
+
+        public bool AjouterAbonnement(Abonnement abonnement)
+        {
+            try
+            {
+                string jsonCommande = JsonConvert.SerializeObject(new
+                {
+                    id = abonnement.Id,
+                    dateCommande = abonnement.DateCommande,
+                    montant = abonnement.Montant
+                });
+                var resCommande = TraitementRecup<Commande>(POST, "commande", "champs=" + jsonCommande);
+                if (resCommande == null) return false;
+
+                string jsonAbonnementRevue = JsonConvert.SerializeObject(new
+                {
+                    id = abonnement.Id,
+                    dateFinAbonnement = abonnement.DateFinAbonnement,
+                    idRevue = abonnement.IdRevue,
+                });
+
+                return TraitementRecup<Abonnement>(POST, "abonnement", "champs=" + jsonAbonnementRevue) != null;
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+                return false;
+            }
+        }
+
+        public bool ModifierSuiviCommande(string idCommande, string nouveauSuivi)
+        {
+            try
+            {
+                // Vérification des commandes
+                var commandes = TraitementRecup<CommandeDocument>(GET, "commandedocument/" + convertToJson("id", idCommande), null);
+                if (commandes.Count < 1) return false;
+   
+                string ancienSuivi = commandes[0].IdSuivi;
+
+                if ((ancienSuivi == "livré" || ancienSuivi == "réglée") && (nouveauSuivi == "en cours" || nouveauSuivi == "relancée") ) return false;
+
+                if (nouveauSuivi == "réglée" && ancienSuivi != "livrée") return false;
+
+                string jsonCommande = JsonConvert.SerializeObject(new
+                {
+                    idSuivi = nouveauSuivi
+                });
+
+                return TraitementRecup<CommandeDocument>(PUT, "commandedocument/" + idCommande, "champs=" + jsonCommande) != null;
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+                return false;
+            }
+        }
+
+        public bool SupprimerCommande(CommandeDocument commande)
+        {
+            try
+            {
+                // Vérification de la commande si elle n'est pas encore livré
+                if (commande.IdSuivi == "2") return false;
+
+                // Suppression du document
+                return TraitementRecup<Commande>(DELETE, "commande/" + convertToJson("id", commande.Id), null) != null;
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+                return false;
+            }
+        }
+
+        public bool SupprimerAbonnement(Abonnement commande)
+        {
+            try
+            {
+                // Vérification des exemplaires
+                var exemplaires = TraitementRecup<Exemplaire>(GET, "exemplaire/" + convertToJson("id", commande.IdRevue), null);
+                for (int i = 0; i < exemplaires.Count; i++)
+                {
+                    if (!ParutionDansAbonnement(commande.DateCommande, commande.DateFinAbonnement, exemplaires[i].DateAchat))
+                    {
+                        return false;
+                    }
+                }
+
+                // Suppression de l'abonnement
+                var res = TraitementRecup<Commande>(DELETE, "abonnement/" + convertToJson("id", commande.Id), null);
+                if (res == null) return false;
+                return TraitementRecup<Commande>(DELETE, "commande/" + convertToJson("id", commande.Id), null) != null;
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+                return false;
+            }
+        }
+
+        public bool ParutionDansAbonnement(DateTime dateCommande, DateTime dateFinAbonnement, DateTime dateAchat)
+        {
+            return dateAchat >= dateCommande && dateAchat <= dateFinAbonnement;
         }
 
         /// <summary>
