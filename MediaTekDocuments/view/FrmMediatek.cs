@@ -23,9 +23,14 @@ namespace MediaTekDocuments.view
         private readonly BindingSource bdgGenresEdit = new BindingSource();
         private readonly BindingSource bdgPublicsEdit = new BindingSource();
         private readonly BindingSource bdgRayonsEdit = new BindingSource();
+        private readonly BindingSource bdgEtatsLivre = new BindingSource();
+        private readonly BindingSource bdgEtatsDvd = new BindingSource();
+        private readonly BindingSource bdgEtatsRevue = new BindingSource();
 
         private bool modeAjoutLivre = false;
+        private bool modeAjoutExemplaireLivre = false;
         private bool modeAjoutDvd = false;
+        private bool modeExemplaireDvd = false;
         private bool modeAjoutRevue = false;
 
         /// <summary>
@@ -70,6 +75,8 @@ namespace MediaTekDocuments.view
         #region Onglet Livres
         private readonly BindingSource bdgLivresListe = new BindingSource();
         private List<Livre> lesLivres = new List<Livre>();
+        private List<Exemplaire> lesExemplairesLivre = new List<Exemplaire>();
+        private readonly BindingSource bdgExemplairesLivreListe = new BindingSource();
 
         /// <summary>
         /// Ouverture de l'onglet Livres : 
@@ -88,6 +95,7 @@ namespace MediaTekDocuments.view
             RemplirComboCategorie(controller.GetAllGenres(), bdgGenresEdit, cbxLivreGenreEdit);
             RemplirComboCategorie(controller.GetAllPublics(), bdgPublicsEdit, cbxLivrePublicEdit);
             RemplirComboCategorie(controller.GetAllRayons(), bdgRayonsEdit, cbxLivreRayonEdit);
+            RemplirComboCategorie(controller.GetAllEtats(), bdgEtatsLivre, cbxExemplaireEtatEdit);
             RemplirLivresListeComplete();
         }
 
@@ -326,6 +334,8 @@ namespace MediaTekDocuments.view
                     ActiverModificationLivre(false, null);
                     Livre livre = (Livre)bdgLivresListe.List[bdgLivresListe.Position];
                     AfficheLivresInfos(livre);
+                    lesExemplairesLivre = controller.GetExemplairesRevue(livre.Id);
+                    RemplirExemplaireLivreListeComplete();
                 }
                 catch
                 {
@@ -335,6 +345,204 @@ namespace MediaTekDocuments.view
             else
             {
                 VideLivresInfos();
+            }
+        }
+
+        /// <summary>
+        /// Affichage de la liste complète des commandes
+        /// et annulation de toutes les recherches et filtres
+        /// </summary>
+        private void RemplirExemplaireLivreListeComplete()
+        {
+            RemplirExemplaireLivreListe(lesExemplairesLivre);
+        }
+
+
+        /// <summary>
+        /// Remplit le dategrid avec la liste reçue en paramètre
+        /// </summary>
+        /// <param name="commandes">liste de commandes</param>
+        private void RemplirExemplaireLivreListe(List<Exemplaire> exemplaires)
+        {
+            bdgExemplairesLivreListe.DataSource = exemplaires;
+            dgvExemplaireLivre.DataSource = bdgExemplairesLivreListe;
+            dgvExemplaireLivre.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            dgvExemplaireLivre.Columns["numero"].DisplayIndex = 0;
+            dgvExemplaireLivre.Columns["idEtat"].Visible = false;
+            dgvExemplaireLivre.Columns["id"].Visible = false;
+            dgvExemplaireLivre.Columns["photo"].Visible = false;
+            dgvExemplaireLivre.Columns["dateAchat"].DisplayIndex = 1;
+        }
+
+        /// <summary>
+        /// Vide les zones d'affichage des informations du livre
+        /// </summary>
+        private void VideExemplaireInfos()
+        {
+            txbExemplaireId.Text = "";
+            txbExemplaireDateAchat.Text = "";
+            txbNumeroExemplaire.Text = "";
+            txbExemplaireEtat.Text = "";
+            txbPhotoExemplaires.Text = "";
+        }
+
+        
+        /// <summary>
+        /// Activer les modifications de la commande sélectionnée
+        /// </summary>
+        /// <param name="modifEnCours">modification en cours</param>
+        private void ActiverModificationExemplaire(bool modifEnCours, Exemplaire exemplaire)
+        {
+            txbExemplaireId.Enabled = false;
+            txbExemplaireEtat.ReadOnly = !modifEnCours;
+            btnEnregistrerExemplaire.Visible = modifEnCours;
+            btnAnnulerExemplaire.Visible = modifEnCours;
+            cbxExemplaireEtatEdit.Visible = modifEnCours;
+            txbExemplaireEtat.Visible = !modifEnCours;
+            if (exemplaire != null)
+            {
+                cbxExemplaireEtatEdit.SelectedValue = exemplaire.IdEtat;
+            }
+        }
+
+        private void AfficheExemplaireInfos(Exemplaire exemplaire)
+        {
+            txbExemplaireId.Text = exemplaire.Id;
+            txbExemplaireDateAchat.Text = exemplaire.DateAchat.ToString("dd/MM/yyyy");
+            txbNumeroExemplaire.Text = exemplaire.Numero.ToString();
+            txbPhotoExemplaires.Text = exemplaire.Photo.ToString();
+            txbExemplaireEtat.Text = exemplaire.Etat;
+        }
+
+        private void DgvExemplaireLivreListe_SelectionChanged(object sender, EventArgs e)
+        {
+            if (dgvExemplaireLivre.CurrentCell != null)
+            {
+                try
+                {
+                    this.grpExemplaireInfos.Text = "Informations détaillées";
+                    ActiverModificationExemplaire(false, null);
+                    Exemplaire exemplaire = (Exemplaire)bdgExemplairesLivreListe.List[bdgExemplairesLivreListe.Position];
+                    AfficheExemplaireInfos(exemplaire);
+                }
+                catch
+                {
+                    VideExemplaireInfos();
+                }
+            }
+        }
+
+        private void DgvExemplaireLivreListe_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            string col = dgvExemplaireLivre.Columns[e.ColumnIndex].HeaderText;
+
+            List<Exemplaire> sorted = new List<Exemplaire>();
+
+            switch (col)
+            {
+                case "Numero":
+                    sorted = lesExemplairesLivre.OrderBy(o => o.Numero).ToList();
+                    break;
+                case "DateAchat":
+                    sorted = lesExemplairesLivre.OrderBy(o => o.DateAchat).Reverse().ToList();
+                    break;
+                case "Etat":
+                    sorted = lesExemplairesLivre.OrderBy(o => o.IdEtat).ToList();
+                    break;
+                case "Photo":
+                    sorted = lesExemplairesLivre.OrderBy(o => o.Photo).ToList();
+                    break;
+            }
+
+            RemplirExemplaireLivreListe(sorted);
+        }
+
+        private void btnEnregistrerExemplaireLivre_Click(object sender, EventArgs e)
+        {
+            string idDocument = txbExemplaireId.Text;
+            int numero = int.Parse(txbNumeroExemplaire.Text);
+            string idEtat = cbxExemplaireEtatEdit.SelectedValue.ToString();
+            string photo = txbPhotoExemplaires.Text;
+            DateTime dateAchat = DateTime.Parse(txbExemplaireDateAchat.Text);
+
+            Exemplaire exemplaire = new Exemplaire(
+                numero,
+                dateAchat,
+                photo,
+                idEtat,
+                "",
+                idDocument
+            );
+
+            bool ok = controller.ModifierEtatExemplaire(exemplaire);
+
+            if (ok)
+            {
+                if (bdgLivresListe.Current != null)
+                {
+                    Livre livre = (Livre)bdgLivresListe.List[bdgLivresListe.Position];
+                    lesExemplairesLivre = controller.GetExemplairesRevue(livre.Id);
+                    lesExemplairesLivre = lesExemplairesLivre.OrderByDescending(ex => ex.DateAchat).ToList();
+                    RemplirExemplaireLivreListe(lesExemplairesLivre);
+                }
+                ActiverModificationExemplaire(false, null);
+                MessageBox.Show("État mis à jour avec succès.", titreFenetreInformation);
+            }
+            else
+            {
+                MessageBox.Show("Erreur lors de la mise à jour de l'état.", titreFenetreInformation);
+            }
+        }
+
+        private void btnAnnulerExemplaireLivre_Click(object sender, EventArgs e)
+        {
+            ActiverModificationExemplaire(false, null);
+            this.grpExemplaireInfos.Text = "Informations détaillées";
+        }
+
+        private void btnModifierExemplaireLivre_Click(object sender, EventArgs e)
+        {
+            if (dgvExemplaireLivre.SelectedRows.Count > 0)
+            {
+                modeAjoutExemplaireLivre = false;
+                this.grpExemplaireInfos.Text = "Modifier le statut de l'exemplaire";
+                Exemplaire exemplaire = (Exemplaire)bdgExemplairesLivreListe.List[bdgExemplairesLivreListe.Position];
+                AfficheExemplaireInfos(exemplaire);
+                ActiverModificationExemplaire(true, exemplaire);
+            }
+            else
+            {
+                MessageBox.Show("Une ligne doit être sélectionnée.");
+            }
+        }
+
+        private void btnSupprimerExemplaireLivre_Click(object sender, EventArgs e)
+        {
+            if (dgvExemplaireLivre.SelectedRows.Count > 0)
+            {
+                Exemplaire exemplaire = (Exemplaire)bdgExemplairesLivreListe.List[bdgExemplairesLivreListe.Position];
+                if (MessageBox.Show("Voulez-vous vraiment supprimer l'exemplaire n°" + exemplaire.Numero + " ?",
+                    "Confirmation de suppression", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                {
+                    bool ok = controller.SupprimerExemplaire(exemplaire.Id, exemplaire.Numero);
+                    if (ok)
+                    {
+                        Livre livre = (Livre)bdgLivresListe.List[bdgLivresListe.Position];
+                        lesExemplairesLivre = controller.GetExemplairesRevue(livre.Id);
+                        lesExemplairesLivre = lesExemplairesLivre.OrderByDescending(ex => ex.DateAchat).ToList();
+                        RemplirExemplaireLivreListe(lesExemplairesLivre);
+                        VideExemplaireInfos();
+                        MessageBox.Show("Exemplaire supprimé.", titreFenetreInformation);
+                    }
+                    else
+                    {
+                        MessageBox.Show("Impossible de supprimer l'exemplaire.", titreFenetreInformation);
+                    }
+                }
+            }
+            else
+            {
+                MessageBox.Show("Une ligne doit être sélectionnée.", titreFenetreInformation);
             }
         }
 
@@ -431,6 +639,8 @@ namespace MediaTekDocuments.view
         #region Onglet Dvd
         private readonly BindingSource bdgDvdListe = new BindingSource();
         private List<Dvd> lesDvd = new List<Dvd>();
+        private List<Exemplaire> lesExemplairesDvd = new List<Exemplaire>();
+        private readonly BindingSource bdgExemplairesDvdListe = new BindingSource();
 
         /// <summary>
         /// Ouverture de l'onglet Dvds : 
@@ -448,6 +658,7 @@ namespace MediaTekDocuments.view
             RemplirComboCategorie(controller.GetAllGenres(), bdgGenresEdit, cbxDvdGenreEdit);
             RemplirComboCategorie(controller.GetAllPublics(), bdgPublicsEdit, cbxDvdPublicEdit);
             RemplirComboCategorie(controller.GetAllRayons(), bdgRayonsEdit, cbxDvdRayonEdit);
+            RemplirComboCategorie(controller.GetAllEtats(), bdgEtatsDvd, cbxExemplaireEtatDvdEdit);
             RemplirDvdListeComplete();
         }
 
@@ -685,6 +896,8 @@ namespace MediaTekDocuments.view
                     ActiverModificationDvd(false, null);
                     Dvd dvd = (Dvd)bdgDvdListe.List[bdgDvdListe.Position];
                     AfficheDvdInfos(dvd);
+                    lesExemplairesDvd = controller.GetExemplairesRevue(dvd.Id);
+                    RemplirExemplairesDvdListe(lesExemplairesDvd);
                 }
                 catch
                 {
@@ -694,6 +907,188 @@ namespace MediaTekDocuments.view
             else
             {
                 VideDvdInfos();
+            }
+        }
+
+        /// <summary>
+        /// Remplit le datagrid des exemplaires du DVD sélectionné.
+        /// Colonnes : Numéro, DateAchat, Etat. Tri par défaut : date décroissante.
+        /// </summary>
+        private void RemplirExemplairesDvdListe(List<Exemplaire> exemplaires)
+        {
+            bdgExemplairesDvdListe.DataSource = exemplaires;
+            dgvExemplaireDvd.DataSource = bdgExemplairesDvdListe;
+            dgvExemplaireDvd.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            dgvExemplaireDvd.Columns["idEtat"].Visible = false;
+            dgvExemplaireDvd.Columns["id"].Visible = false;
+            dgvExemplaireDvd.Columns["photo"].Visible = false;
+            dgvExemplaireDvd.Columns["numero"].DisplayIndex = 0;
+            dgvExemplaireDvd.Columns["dateAchat"].DisplayIndex = 1;
+            dgvExemplaireDvd.Columns["etat"].DisplayIndex = 2;
+        }
+
+        private void VideExemplairesDvdInfos()
+        {
+            txbExemplaireIdDvd.Text = "";
+            txbExemplaireDateAchatDvd.Text = "";
+            txbNumeroExemplaireDvd.Text = "";
+            txbExemplaireEtatDvd.Text = "";
+        }
+
+        /// <summary>
+        /// Sur la sélection d'un exemplaire de DVD : affiche ses infos
+        /// </summary>
+        private void dgvExemplaireDvdListe_SelectionChanged(object sender, EventArgs e)
+        {
+            if (dgvExemplaireDvd.CurrentCell != null)
+            {
+                try
+                {
+                    this.grpExemplaireInfosDvd.Text = "Informations détaillées";
+                    ActiverModificationExemplaireDvd(false, null);
+                    Exemplaire exemplaire = (Exemplaire)bdgExemplairesDvdListe.List[bdgExemplairesDvdListe.Position];
+                    AfficheExemplaireInfosDvd(exemplaire);
+                }
+                catch
+                {
+                    VideExemplairesDvdInfos();
+                }
+            }
+        }
+
+        private void AfficheExemplaireInfosDvd(Exemplaire exemplaire)
+        {
+            txbExemplaireIdDvd.Text = exemplaire.Id;
+            txbExemplaireDateAchatDvd.Text = exemplaire.DateAchat.ToString("dd/MM/yyyy");
+            txbNumeroExemplaireDvd.Text = exemplaire.Numero.ToString();
+            txbExemplaireEtatDvd.Text = exemplaire.Etat;
+        }
+
+        /// <summary>
+        /// Active ou désactive le mode modification de l'état d'un exemplaire (DVD)
+        /// </summary>
+        private void ActiverModificationExemplaireDvd(bool modifEnCours, Exemplaire exemplaire)
+        {
+            txbExemplaireIdDvd.Enabled = false;
+            txbExemplaireEtatDvd.ReadOnly = !modifEnCours;
+            btnEnregistrerExemplaireDvd.Visible = modifEnCours;
+            btnAnnulerExemplaireDvd.Visible = modifEnCours;
+            cbxExemplaireEtatDvdEdit.Visible = modifEnCours;
+            txbExemplaireEtatDvd.Visible = !modifEnCours;
+            if (exemplaire != null)
+                cbxExemplaireEtatDvdEdit.SelectedValue = exemplaire.IdEtat;
+        }
+
+        /// <summary>
+        /// Tri au clic sur l'en-tête de colonne de la liste des exemplaires (DVD)
+        /// </summary>
+        private void dgvExemplaireDvdListe_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            string col = dgvExemplaireDvd.Columns[e.ColumnIndex].HeaderText;
+            List<Exemplaire> sorted = new List<Exemplaire>();
+            switch (col)
+            {
+                case "Numero":
+                    sorted = lesExemplairesDvd.OrderBy(o => o.Numero).ToList();
+                    break;
+                case "DateAchat":
+                    sorted = lesExemplairesDvd.OrderByDescending(o => o.DateAchat).ToList();
+                    break;
+                case "Etat":
+                    sorted = lesExemplairesDvd.OrderBy(o => o.Etat).ToList();
+                    break;
+                case "Photo":
+                    sorted = lesExemplairesDvd.OrderBy(o => o.Photo).ToList();
+                    break;
+            }
+            if (sorted.Count > 0)
+                RemplirExemplairesDvdListe(sorted);
+        }
+
+        private void btnModifierExemplaireDvd_Click(object sender, EventArgs e)
+        {
+            if (dgvExemplaireDvd.SelectedRows.Count > 0)
+            {
+                this.grpExemplaireInfosDvd.Text = "Modifier le statut de l'exemplaire";
+                Exemplaire exemplaire = (Exemplaire)bdgExemplairesDvdListe.List[bdgExemplairesDvdListe.Position];
+                AfficheExemplaireInfosDvd(exemplaire);
+                ActiverModificationExemplaireDvd(true, exemplaire);
+            }
+            else
+            {
+                MessageBox.Show("Une ligne doit être sélectionnée.", titreFenetreInformation);
+            }
+        }
+
+        private void btnEnregistrerExemplaireDvd_Click(object sender, EventArgs e)
+        {
+            string idDocument = txbExemplaireIdDvd.Text;
+            int numero = int.Parse(txbNumeroExemplaireDvd.Text);
+            string idEtat = cbxExemplaireEtatDvdEdit.SelectedValue.ToString();
+            string photo = txbExemplairePhotoDvd.Text;
+            DateTime dateAchat = DateTime.Parse(txbExemplaireDateAchatDvd.Text);
+
+            Exemplaire exemplaire = new Exemplaire(
+                numero,
+                dateAchat,
+                photo,
+                idEtat,
+                "",
+                idDocument
+            );
+
+            bool ok = controller.ModifierEtatExemplaire(exemplaire);
+            if (ok)
+            {
+                if (bdgDvdListe.Current != null)
+                {
+                    Dvd dvd = (Dvd)bdgDvdListe.List[bdgDvdListe.Position];
+                    lesExemplairesDvd = controller.GetExemplairesRevue(dvd.Id);
+                    lesExemplairesDvd = lesExemplairesDvd.OrderByDescending(ex => ex.DateAchat).ToList();
+                    RemplirExemplairesDvdListe(lesExemplairesDvd);
+                }
+                ActiverModificationExemplaireDvd(false, null);
+                MessageBox.Show("État mis à jour avec succès.", titreFenetreInformation);
+            }
+            else
+            {
+                MessageBox.Show("Erreur lors de la mise à jour de l'état.", titreFenetreInformation);
+            }
+        }
+
+        private void btnAnnulerExemplaireDvd_Click(object sender, EventArgs e)
+        {
+            ActiverModificationExemplaireDvd(false, null);
+            this.grpExemplaireInfosDvd.Text = "Informations détaillées";
+        }
+
+        private void btnSupprimerExemplaireDvd_Click(object sender, EventArgs e)
+        {
+            if (dgvExemplaireDvd.SelectedRows.Count > 0)
+            {
+                Exemplaire exemplaire = (Exemplaire)bdgExemplairesDvdListe.List[bdgExemplairesDvdListe.Position];
+                if (MessageBox.Show("Voulez-vous vraiment supprimer l'exemplaire n°" + exemplaire.Numero + " ?",
+                    "Confirmation de suppression", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                {
+                    bool ok = controller.SupprimerExemplaire(exemplaire.Id, exemplaire.Numero);
+                    if (ok)
+                    {
+                        Dvd dvd = (Dvd)bdgDvdListe.List[bdgDvdListe.Position];
+                        lesExemplairesDvd = controller.GetExemplairesRevue(dvd.Id);
+                        lesExemplairesDvd = lesExemplairesDvd.OrderByDescending(ex => ex.DateAchat).ToList();
+                        RemplirExemplairesDvdListe(lesExemplairesDvd);
+                        VideExemplairesDvdInfos();
+                        MessageBox.Show("Exemplaire supprimé.", titreFenetreInformation);
+                    }
+                    else
+                    {
+                        MessageBox.Show("Impossible de supprimer l'exemplaire.", titreFenetreInformation);
+                    }
+                }
+            }
+            else
+            {
+                MessageBox.Show("Une ligne doit être sélectionnée.", titreFenetreInformation);
             }
         }
 
@@ -1145,6 +1540,7 @@ namespace MediaTekDocuments.view
         private readonly BindingSource bdgExemplairesListe = new BindingSource();
         private List<Exemplaire> lesExemplaires = new List<Exemplaire>();
         const string ETATNEUF = "00001";
+        private List<Exemplaire> lesExemplairesRevue = new List<Exemplaire>();
 
         /// <summary>
         /// Ouverture de l'onglet : récupère le revues et vide tous les champs.
@@ -1155,6 +1551,7 @@ namespace MediaTekDocuments.view
         {
             lesRevues = controller.GetAllRevues();
             txbReceptionRevueNumero.Text = "";
+            RemplirComboCategorie(controller.GetAllEtats(), bdgEtatsRevue, cbxExemplaireEtatRevueEdit);
         }
 
         /// <summary>
@@ -1168,6 +1565,7 @@ namespace MediaTekDocuments.view
                 bdgExemplairesListe.DataSource = exemplaires;
                 dgvReceptionExemplairesListe.DataSource = bdgExemplairesListe;
                 dgvReceptionExemplairesListe.Columns["idEtat"].Visible = false;
+                dgvReceptionExemplairesListe.Columns["photo"].Visible = false;
                 dgvReceptionExemplairesListe.Columns["id"].Visible = false;
                 dgvReceptionExemplairesListe.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
                 dgvReceptionExemplairesListe.Columns["numero"].DisplayIndex = 0;
@@ -1318,7 +1716,7 @@ namespace MediaTekDocuments.view
                     string photo = txbReceptionExemplaireImage.Text;
                     string idEtat = ETATNEUF;
                     string idDocument = txbReceptionRevueNumero.Text;
-                    Exemplaire exemplaire = new Exemplaire(numero, dateAchat, photo, idEtat, idDocument);
+                    Exemplaire exemplaire = new Exemplaire(numero, dateAchat, photo, idEtat, "", idDocument);
                     if (controller.CreerExemplaire(exemplaire))
                     {
                         AfficheReceptionExemplairesRevue();
@@ -1375,6 +1773,17 @@ namespace MediaTekDocuments.view
             if (dgvReceptionExemplairesListe.CurrentCell != null)
             {
                 Exemplaire exemplaire = (Exemplaire)bdgExemplairesListe.List[bdgExemplairesListe.Position];
+                try
+                {
+                    this.grpExemplaireInfosRevue.Text = "Informations détaillées";
+                    ActiverModificationExemplaireRevue(false, null);
+                    AfficheExemplaireInfosRevue(exemplaire);
+
+                }
+                catch 
+                {
+                    VideExemplairesRevueInfos();
+                }
                 string image = exemplaire.Photo;
                 try
                 {
@@ -1388,6 +1797,138 @@ namespace MediaTekDocuments.view
             else
             {
                 pcbReceptionExemplaireRevueImage.Image = null;
+            }
+        }
+
+        /// <summary>
+        /// Sur la sélection d'un exemplaire de DVD : affiche ses infos
+        /// </summary>
+        private void dgvReceptionExemplairesListeListe_SelectionChanged(object sender, EventArgs e)
+        {
+            if (dgvReceptionExemplairesListe.CurrentCell != null)
+            {
+                try
+                {
+                    this.grpExemplaireInfosRevue.Text = "Informations détaillées";
+                    ActiverModificationExemplaireRevue(false, null);
+                    Exemplaire exemplaire = (Exemplaire)bdgExemplairesListe.List[bdgExemplairesListe.Position];
+                    AfficheExemplaireInfosRevue(exemplaire);
+                }
+                catch
+                {
+                    VideExemplairesRevueInfos();
+                }
+            }
+        }
+
+        private void VideExemplairesRevueInfos()
+        {
+            txbExemplaireIdRevue.Text = "";
+            txbExemplaireDateAchatRevue.Text = "";
+            txbNumeroExemplaireRevue.Text = "";
+            txbExemplaireEtatRevue.Text = "";
+        }
+
+        private void AfficheExemplaireInfosRevue(Exemplaire exemplaire)
+        {
+            txbExemplaireIdRevue.Text = exemplaire.Id;
+            txbExemplaireDateAchatRevue.Text = exemplaire.DateAchat.ToString("dd/MM/yyyy");
+            txbNumeroExemplaireRevue.Text = exemplaire.Numero.ToString();
+            txbExemplaireEtatRevue.Text = exemplaire.Etat;
+        }
+
+        /// <summary>
+        /// Active ou désactive le mode modification de l'état d'un exemplaire (DVD)
+        /// </summary>
+        private void ActiverModificationExemplaireRevue(bool modifEnCours, Exemplaire exemplaire)
+        {
+            txbExemplaireIdRevue.Enabled = false;
+            txbExemplaireEtatRevue.ReadOnly = !modifEnCours;
+            btnEnregistrerExemplaireRevue.Visible = modifEnCours;
+            btnAnnulerExemplaireRevue.Visible = modifEnCours;
+            cbxExemplaireEtatRevueEdit.Visible = modifEnCours;
+            txbExemplaireEtatRevue.Visible = !modifEnCours;
+            if (exemplaire != null)
+                cbxExemplaireEtatRevueEdit.SelectedValue = exemplaire.IdEtat;
+        }
+
+        private void btnModifierExemplaireRevue_Click(object sender, EventArgs e)
+        {
+            if (dgvReceptionExemplairesListe.SelectedRows.Count > 0)
+            {
+                this.grpExemplaireInfosRevue.Text = "Modifier le statut de l'exemplaire";
+                Exemplaire exemplaire = (Exemplaire)bdgExemplairesListe.List[bdgExemplairesListe.Position];
+                AfficheExemplaireInfosRevue(exemplaire);
+                ActiverModificationExemplaireRevue(true, exemplaire);
+            }
+            else
+            {
+                MessageBox.Show("Une ligne doit être sélectionnée.", titreFenetreInformation);
+            }
+        }
+
+        private void btnEnregistrerExemplaireRevue_Click(object sender, EventArgs e)
+        {
+            string idDocument = txbExemplaireIdRevue.Text;
+            int numero = int.Parse(txbNumeroExemplaireRevue.Text);
+            string idEtat = cbxExemplaireEtatRevueEdit.SelectedValue.ToString();
+            string photo = txbExemplairePhotoRevue.Text;
+            DateTime dateAchat = DateTime.Parse(txbExemplaireDateAchatRevue.Text);
+
+            Exemplaire exemplaire = new Exemplaire(
+                numero,
+                dateAchat,
+                photo,
+                idEtat,
+                "",
+                idDocument
+            );
+
+            bool ok = controller.ModifierEtatExemplaire(exemplaire);
+            if (ok)
+            {
+                lesExemplairesRevue = controller.GetExemplairesRevue(txbReceptionRevueNumero.Text);
+                RemplirReceptionExemplairesListe(lesExemplairesRevue);
+                ActiverModificationExemplaireRevue(false, null);
+                MessageBox.Show("État mis à jour avec succès.", titreFenetreInformation);
+            }
+            else
+            {
+                MessageBox.Show("Erreur lors de la mise à jour de l'état.", titreFenetreInformation);
+            }
+        }
+
+        private void btnAnnulerExemplaireRevue_Click(object sender, EventArgs e)
+        {
+            ActiverModificationExemplaireRevue(false, null);
+            this.grpExemplaireInfosRevue.Text = "Informations détaillées";
+        }
+
+        private void btnSupprimerExemplaireRevue_Click(object sender, EventArgs e)
+        {
+            if (dgvReceptionExemplairesListe.SelectedRows.Count > 0)
+            {
+                Exemplaire exemplaire = (Exemplaire)bdgExemplairesListe.List[bdgExemplairesListe.Position];
+                if (MessageBox.Show("Voulez-vous vraiment supprimer l'exemplaire n°" + exemplaire.Numero + " ?",
+                    "Confirmation de suppression", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                {
+                    bool ok = controller.SupprimerExemplaire(exemplaire.Id, exemplaire.Numero);
+                    if (ok)
+                    {
+                        lesExemplairesRevue = controller.GetExemplairesRevue(txbReceptionRevueNumero.Text);
+                        RemplirReceptionExemplairesListe(lesExemplairesRevue);
+                        VideExemplairesRevueInfos();
+                        MessageBox.Show("Exemplaire supprimé.", titreFenetreInformation);
+                    }
+                    else
+                    {
+                        MessageBox.Show("Impossible de supprimer l'exemplaire.", titreFenetreInformation);
+                    }
+                }
+            }
+            else
+            {
+                MessageBox.Show("Une ligne doit être sélectionnée.", titreFenetreInformation);
             }
         }
         #endregion

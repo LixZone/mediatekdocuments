@@ -1,4 +1,6 @@
 ﻿
+using System;
+
 namespace MediaTekDocuments.view
 {
     partial class FrmMediatek
@@ -31,6 +33,23 @@ namespace MediaTekDocuments.view
         {
             this.tabOngletsApplication = new System.Windows.Forms.TabControl();
             this.tabLivres = new System.Windows.Forms.TabPage();
+            this.btnSupprimerExemplaire = new System.Windows.Forms.Button();
+            this.grpExemplaireInfos = new System.Windows.Forms.GroupBox();
+            this.cbxExemplaireEtatEdit = new System.Windows.Forms.ComboBox();
+            this.btnAnnulerExemplaire = new System.Windows.Forms.Button();
+            this.btnEnregistrerExemplaire = new System.Windows.Forms.Button();
+            this.txbPhotoExemplaires = new System.Windows.Forms.TextBox();
+            this.txbExemplaireEtat = new System.Windows.Forms.TextBox();
+            this.txbNumeroExemplaire = new System.Windows.Forms.TextBox();
+            this.txbExemplaireDateAchat = new System.Windows.Forms.TextBox();
+            this.txbExemplaireId = new System.Windows.Forms.TextBox();
+            this.label61 = new System.Windows.Forms.Label();
+            this.label62 = new System.Windows.Forms.Label();
+            this.label63 = new System.Windows.Forms.Label();
+            this.label64 = new System.Windows.Forms.Label();
+            this.label65 = new System.Windows.Forms.Label();
+            this.btnModifierExemplaire = new System.Windows.Forms.Button();
+            this.dgvExemplaireLivre = new System.Windows.Forms.DataGridView();
             this.grpLivresInfos = new System.Windows.Forms.GroupBox();
             this.cbxLivreRayonEdit = new System.Windows.Forms.ComboBox();
             this.cbxLivrePublicEdit = new System.Windows.Forms.ComboBox();
@@ -58,6 +77,7 @@ namespace MediaTekDocuments.view
             this.label12 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.grpLivresRecherche = new System.Windows.Forms.GroupBox();
+            this.btnCommandesLivre = new System.Windows.Forms.Button();
             this.btnSupprimerLivre = new System.Windows.Forms.Button();
             this.btnModifierLivre = new System.Windows.Forms.Button();
             this.btnAjoutLivre = new System.Windows.Forms.Button();
@@ -77,6 +97,23 @@ namespace MediaTekDocuments.view
             this.label6 = new System.Windows.Forms.Label();
             this.txbLivresTitreRecherche = new System.Windows.Forms.TextBox();
             this.tabDvd = new System.Windows.Forms.TabPage();
+            this.btnSupprimerExemplaireDvd = new System.Windows.Forms.Button();
+            this.grpExemplaireInfosDvd = new System.Windows.Forms.GroupBox();
+            this.cbxExemplaireEtatDvdEdit = new System.Windows.Forms.ComboBox();
+            this.btnAnnulerExemplaireDvd = new System.Windows.Forms.Button();
+            this.btnEnregistrerExemplaireDvd = new System.Windows.Forms.Button();
+            this.txbExemplairePhotoDvd = new System.Windows.Forms.TextBox();
+            this.txbExemplaireEtatDvd = new System.Windows.Forms.TextBox();
+            this.txbNumeroExemplaireDvd = new System.Windows.Forms.TextBox();
+            this.txbExemplaireDateAchatDvd = new System.Windows.Forms.TextBox();
+            this.txbExemplaireIdDvd = new System.Windows.Forms.TextBox();
+            this.label60 = new System.Windows.Forms.Label();
+            this.label66 = new System.Windows.Forms.Label();
+            this.label67 = new System.Windows.Forms.Label();
+            this.label68 = new System.Windows.Forms.Label();
+            this.label69 = new System.Windows.Forms.Label();
+            this.btnModifierExemplaireDvd = new System.Windows.Forms.Button();
+            this.dgvExemplaireDvd = new System.Windows.Forms.DataGridView();
             this.grpDvdInfos = new System.Windows.Forms.GroupBox();
             this.cbxDvdRayonEdit = new System.Windows.Forms.ComboBox();
             this.cbxDvdPublicEdit = new System.Windows.Forms.ComboBox();
@@ -104,6 +141,7 @@ namespace MediaTekDocuments.view
             this.label30 = new System.Windows.Forms.Label();
             this.label31 = new System.Windows.Forms.Label();
             this.grpDvdRecherche = new System.Windows.Forms.GroupBox();
+            this.btnCommandesDvd = new System.Windows.Forms.Button();
             this.btnSupprimerDvd = new System.Windows.Forms.Button();
             this.btnModifierDvd = new System.Windows.Forms.Button();
             this.btnAjoutDvd = new System.Windows.Forms.Button();
@@ -148,6 +186,7 @@ namespace MediaTekDocuments.view
             this.label46 = new System.Windows.Forms.Label();
             this.label47 = new System.Windows.Forms.Label();
             this.grpRevuesRecherche = new System.Windows.Forms.GroupBox();
+            this.btnCommandesRevue = new System.Windows.Forms.Button();
             this.btnSupprimerRevue = new System.Windows.Forms.Button();
             this.btnModifierRevue = new System.Windows.Forms.Button();
             this.btnAjoutRevue = new System.Windows.Forms.Button();
@@ -202,16 +241,33 @@ namespace MediaTekDocuments.view
             this.label53 = new System.Windows.Forms.Label();
             this.label54 = new System.Windows.Forms.Label();
             this.btnReceptionRechercher = new System.Windows.Forms.Button();
-            this.btnCommandesLivre = new System.Windows.Forms.Button();
-            this.btnCommandesDvd = new System.Windows.Forms.Button();
-            this.btnCommandesRevue = new System.Windows.Forms.Button();
+            this.btnSupprimerExemplaireRevue = new System.Windows.Forms.Button();
+            this.grpExemplaireInfosRevue = new System.Windows.Forms.GroupBox();
+            this.cbxExemplaireEtatRevueEdit = new System.Windows.Forms.ComboBox();
+            this.btnAnnulerExemplaireRevue = new System.Windows.Forms.Button();
+            this.btnEnregistrerExemplaireRevue = new System.Windows.Forms.Button();
+            this.txbExemplairePhotoRevue = new System.Windows.Forms.TextBox();
+            this.txbExemplaireEtatRevue = new System.Windows.Forms.TextBox();
+            this.txbNumeroExemplaireRevue = new System.Windows.Forms.TextBox();
+            this.txbExemplaireDateAchatRevue = new System.Windows.Forms.TextBox();
+            this.txbExemplaireIdRevue = new System.Windows.Forms.TextBox();
+            this.label70 = new System.Windows.Forms.Label();
+            this.label71 = new System.Windows.Forms.Label();
+            this.label72 = new System.Windows.Forms.Label();
+            this.label73 = new System.Windows.Forms.Label();
+            this.label74 = new System.Windows.Forms.Label();
+            this.btnModifierExemplaireRevue = new System.Windows.Forms.Button();
             this.tabOngletsApplication.SuspendLayout();
             this.tabLivres.SuspendLayout();
+            this.grpExemplaireInfos.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvExemplaireLivre)).BeginInit();
             this.grpLivresInfos.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pcbLivresImage)).BeginInit();
             this.grpLivresRecherche.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLivresListe)).BeginInit();
             this.tabDvd.SuspendLayout();
+            this.grpExemplaireInfosDvd.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvExemplaireDvd)).BeginInit();
             this.grpDvdInfos.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pcbDvdImage)).BeginInit();
             this.grpDvdRecherche.SuspendLayout();
@@ -228,6 +284,7 @@ namespace MediaTekDocuments.view
             ((System.ComponentModel.ISupportInitialize)(this.pcbReceptionExemplaireRevueImage)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvReceptionExemplairesListe)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pcbReceptionRevueImage)).BeginInit();
+            this.grpExemplaireInfosRevue.SuspendLayout();
             this.SuspendLayout();
             // 
             // tabOngletsApplication
@@ -241,20 +298,204 @@ namespace MediaTekDocuments.view
             this.tabOngletsApplication.Location = new System.Drawing.Point(0, 0);
             this.tabOngletsApplication.Name = "tabOngletsApplication";
             this.tabOngletsApplication.SelectedIndex = 0;
-            this.tabOngletsApplication.Size = new System.Drawing.Size(883, 693);
+            this.tabOngletsApplication.Size = new System.Drawing.Size(883, 1194);
             this.tabOngletsApplication.TabIndex = 0;
             // 
             // tabLivres
             // 
+            this.tabLivres.Controls.Add(this.btnSupprimerExemplaire);
+            this.tabLivres.Controls.Add(this.grpExemplaireInfos);
+            this.tabLivres.Controls.Add(this.btnModifierExemplaire);
+            this.tabLivres.Controls.Add(this.dgvExemplaireLivre);
             this.tabLivres.Controls.Add(this.grpLivresInfos);
             this.tabLivres.Controls.Add(this.grpLivresRecherche);
             this.tabLivres.Location = new System.Drawing.Point(4, 22);
             this.tabLivres.Name = "tabLivres";
-            this.tabLivres.Size = new System.Drawing.Size(875, 667);
+            this.tabLivres.Size = new System.Drawing.Size(875, 1168);
             this.tabLivres.TabIndex = 2;
             this.tabLivres.Text = "Livres";
             this.tabLivres.UseVisualStyleBackColor = true;
             this.tabLivres.Enter += new System.EventHandler(this.TabLivres_Enter);
+            // 
+            // btnSupprimerExemplaire
+            // 
+            this.btnSupprimerExemplaire.Location = new System.Drawing.Point(98, 860);
+            this.btnSupprimerExemplaire.Name = "btnSupprimerExemplaire";
+            this.btnSupprimerExemplaire.Size = new System.Drawing.Size(75, 23);
+            this.btnSupprimerExemplaire.TabIndex = 25;
+            this.btnSupprimerExemplaire.Text = "Supprimer";
+            this.btnSupprimerExemplaire.UseVisualStyleBackColor = true;
+            this.btnSupprimerExemplaire.Click += new System.EventHandler(this.btnSupprimerExemplaireLivre_Click);
+            // 
+            // grpExemplaireInfos
+            // 
+            this.grpExemplaireInfos.Controls.Add(this.cbxExemplaireEtatEdit);
+            this.grpExemplaireInfos.Controls.Add(this.btnAnnulerExemplaire);
+            this.grpExemplaireInfos.Controls.Add(this.btnEnregistrerExemplaire);
+            this.grpExemplaireInfos.Controls.Add(this.txbPhotoExemplaires);
+            this.grpExemplaireInfos.Controls.Add(this.txbExemplaireEtat);
+            this.grpExemplaireInfos.Controls.Add(this.txbNumeroExemplaire);
+            this.grpExemplaireInfos.Controls.Add(this.txbExemplaireDateAchat);
+            this.grpExemplaireInfos.Controls.Add(this.txbExemplaireId);
+            this.grpExemplaireInfos.Controls.Add(this.label61);
+            this.grpExemplaireInfos.Controls.Add(this.label62);
+            this.grpExemplaireInfos.Controls.Add(this.label63);
+            this.grpExemplaireInfos.Controls.Add(this.label64);
+            this.grpExemplaireInfos.Controls.Add(this.label65);
+            this.grpExemplaireInfos.Location = new System.Drawing.Point(14, 890);
+            this.grpExemplaireInfos.Name = "grpExemplaireInfos";
+            this.grpExemplaireInfos.Size = new System.Drawing.Size(853, 223);
+            this.grpExemplaireInfos.TabIndex = 21;
+            this.grpExemplaireInfos.TabStop = false;
+            this.grpExemplaireInfos.Text = "Informations détaillées";
+            // 
+            // cbxExemplaireEtatEdit
+            // 
+            this.cbxExemplaireEtatEdit.DisplayMember = "Libelle";
+            this.cbxExemplaireEtatEdit.FormattingEnabled = true;
+            this.cbxExemplaireEtatEdit.Location = new System.Drawing.Point(150, 96);
+            this.cbxExemplaireEtatEdit.Name = "cbxExemplaireEtatEdit";
+            this.cbxExemplaireEtatEdit.Size = new System.Drawing.Size(193, 21);
+            this.cbxExemplaireEtatEdit.TabIndex = 36;
+            this.cbxExemplaireEtatEdit.ValueMember = "Id";
+            // 
+            // btnAnnulerExemplaire
+            // 
+            this.btnAnnulerExemplaire.Location = new System.Drawing.Point(90, 149);
+            this.btnAnnulerExemplaire.Name = "btnAnnulerExemplaire";
+            this.btnAnnulerExemplaire.Size = new System.Drawing.Size(75, 23);
+            this.btnAnnulerExemplaire.TabIndex = 35;
+            this.btnAnnulerExemplaire.Text = "Annuler";
+            this.btnAnnulerExemplaire.UseVisualStyleBackColor = true;
+            this.btnAnnulerExemplaire.Click += new System.EventHandler(this.btnAnnulerExemplaireLivre_Click);
+            // 
+            // btnEnregistrerExemplaire
+            // 
+            this.btnEnregistrerExemplaire.Location = new System.Drawing.Point(9, 149);
+            this.btnEnregistrerExemplaire.Name = "btnEnregistrerExemplaire";
+            this.btnEnregistrerExemplaire.Size = new System.Drawing.Size(75, 23);
+            this.btnEnregistrerExemplaire.TabIndex = 34;
+            this.btnEnregistrerExemplaire.Text = "Enregistrer";
+            this.btnEnregistrerExemplaire.UseVisualStyleBackColor = true;
+            this.btnEnregistrerExemplaire.Click += new System.EventHandler(this.btnEnregistrerExemplaireLivre_Click);
+            // 
+            // txbPhotoExemplaires
+            // 
+            this.txbPhotoExemplaires.Location = new System.Drawing.Point(150, 120);
+            this.txbPhotoExemplaires.Name = "txbPhotoExemplaires";
+            this.txbPhotoExemplaires.ReadOnly = true;
+            this.txbPhotoExemplaires.Size = new System.Drawing.Size(207, 20);
+            this.txbPhotoExemplaires.TabIndex = 28;
+            // 
+            // txbExemplaireEtat
+            // 
+            this.txbExemplaireEtat.Location = new System.Drawing.Point(150, 95);
+            this.txbExemplaireEtat.Name = "txbExemplaireEtat";
+            this.txbExemplaireEtat.ReadOnly = true;
+            this.txbExemplaireEtat.Size = new System.Drawing.Size(207, 20);
+            this.txbExemplaireEtat.TabIndex = 27;
+            // 
+            // txbNumeroExemplaire
+            // 
+            this.txbNumeroExemplaire.Location = new System.Drawing.Point(150, 70);
+            this.txbNumeroExemplaire.Name = "txbNumeroExemplaire";
+            this.txbNumeroExemplaire.ReadOnly = true;
+            this.txbNumeroExemplaire.Size = new System.Drawing.Size(207, 20);
+            this.txbNumeroExemplaire.TabIndex = 26;
+            // 
+            // txbExemplaireDateAchat
+            // 
+            this.txbExemplaireDateAchat.Location = new System.Drawing.Point(150, 45);
+            this.txbExemplaireDateAchat.Name = "txbExemplaireDateAchat";
+            this.txbExemplaireDateAchat.ReadOnly = true;
+            this.txbExemplaireDateAchat.Size = new System.Drawing.Size(207, 20);
+            this.txbExemplaireDateAchat.TabIndex = 25;
+            // 
+            // txbExemplaireId
+            // 
+            this.txbExemplaireId.Location = new System.Drawing.Point(150, 20);
+            this.txbExemplaireId.Name = "txbExemplaireId";
+            this.txbExemplaireId.ReadOnly = true;
+            this.txbExemplaireId.Size = new System.Drawing.Size(100, 20);
+            this.txbExemplaireId.TabIndex = 24;
+            // 
+            // label61
+            // 
+            this.label61.AutoSize = true;
+            this.label61.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label61.Location = new System.Drawing.Point(6, 120);
+            this.label61.Name = "label61";
+            this.label61.Size = new System.Drawing.Size(48, 13);
+            this.label61.TabIndex = 22;
+            this.label61.Text = "Photo :";
+            // 
+            // label62
+            // 
+            this.label62.AutoSize = true;
+            this.label62.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label62.Location = new System.Drawing.Point(6, 45);
+            this.label62.Name = "label62";
+            this.label62.Size = new System.Drawing.Size(78, 13);
+            this.label62.TabIndex = 8;
+            this.label62.Text = "Date achat :";
+            // 
+            // label63
+            // 
+            this.label63.AutoSize = true;
+            this.label63.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label63.Location = new System.Drawing.Point(6, 20);
+            this.label63.Name = "label63";
+            this.label63.Size = new System.Drawing.Size(146, 13);
+            this.label63.TabIndex = 5;
+            this.label63.Text = "Numéro de l\'exemplaire :";
+            // 
+            // label64
+            // 
+            this.label64.AutoSize = true;
+            this.label64.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label64.Location = new System.Drawing.Point(6, 70);
+            this.label64.Name = "label64";
+            this.label64.Size = new System.Drawing.Size(58, 13);
+            this.label64.TabIndex = 9;
+            this.label64.Text = "Numero :";
+            // 
+            // label65
+            // 
+            this.label65.AutoSize = true;
+            this.label65.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label65.Location = new System.Drawing.Point(6, 95);
+            this.label65.Name = "label65";
+            this.label65.Size = new System.Drawing.Size(38, 13);
+            this.label65.TabIndex = 10;
+            this.label65.Text = "État :";
+            // 
+            // btnModifierExemplaire
+            // 
+            this.btnModifierExemplaire.Location = new System.Drawing.Point(17, 860);
+            this.btnModifierExemplaire.Name = "btnModifierExemplaire";
+            this.btnModifierExemplaire.Size = new System.Drawing.Size(75, 23);
+            this.btnModifierExemplaire.TabIndex = 24;
+            this.btnModifierExemplaire.Text = "Modifer";
+            this.btnModifierExemplaire.UseVisualStyleBackColor = true;
+            this.btnModifierExemplaire.Click += new System.EventHandler(this.btnModifierExemplaireLivre_Click);
+            // 
+            // dgvExemplaireLivre
+            // 
+            this.dgvExemplaireLivre.AllowUserToAddRows = false;
+            this.dgvExemplaireLivre.AllowUserToDeleteRows = false;
+            this.dgvExemplaireLivre.AllowUserToResizeColumns = false;
+            this.dgvExemplaireLivre.AllowUserToResizeRows = false;
+            this.dgvExemplaireLivre.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvExemplaireLivre.Location = new System.Drawing.Point(17, 654);
+            this.dgvExemplaireLivre.MultiSelect = false;
+            this.dgvExemplaireLivre.Name = "dgvExemplaireLivre";
+            this.dgvExemplaireLivre.ReadOnly = true;
+            this.dgvExemplaireLivre.RowHeadersVisible = false;
+            this.dgvExemplaireLivre.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvExemplaireLivre.Size = new System.Drawing.Size(844, 200);
+            this.dgvExemplaireLivre.TabIndex = 20;
+            this.dgvExemplaireLivre.ColumnHeaderMouseClick += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.DgvExemplaireLivreListe_ColumnHeaderMouseClick);
+            this.dgvExemplaireLivre.SelectionChanged += new System.EventHandler(this.DgvExemplaireLivreListe_SelectionChanged);
             // 
             // grpLivresInfos
             // 
@@ -549,6 +790,16 @@ namespace MediaTekDocuments.view
             this.grpLivresRecherche.TabStop = false;
             this.grpLivresRecherche.Text = "Recherches";
             // 
+            // btnCommandesLivre
+            // 
+            this.btnCommandesLivre.Location = new System.Drawing.Point(252, 329);
+            this.btnCommandesLivre.Name = "btnCommandesLivre";
+            this.btnCommandesLivre.Size = new System.Drawing.Size(75, 23);
+            this.btnCommandesLivre.TabIndex = 23;
+            this.btnCommandesLivre.Text = "Commandes";
+            this.btnCommandesLivre.UseVisualStyleBackColor = true;
+            this.btnCommandesLivre.Click += new System.EventHandler(this.btnCommandesLivre_Click);
+            // 
             // btnSupprimerLivre
             // 
             this.btnSupprimerLivre.Location = new System.Drawing.Point(171, 329);
@@ -732,15 +983,199 @@ namespace MediaTekDocuments.view
             // 
             // tabDvd
             // 
+            this.tabDvd.Controls.Add(this.btnSupprimerExemplaireDvd);
+            this.tabDvd.Controls.Add(this.grpExemplaireInfosDvd);
+            this.tabDvd.Controls.Add(this.btnModifierExemplaireDvd);
+            this.tabDvd.Controls.Add(this.dgvExemplaireDvd);
             this.tabDvd.Controls.Add(this.grpDvdInfos);
             this.tabDvd.Controls.Add(this.grpDvdRecherche);
             this.tabDvd.Location = new System.Drawing.Point(4, 22);
             this.tabDvd.Name = "tabDvd";
-            this.tabDvd.Size = new System.Drawing.Size(875, 667);
+            this.tabDvd.Size = new System.Drawing.Size(875, 1168);
             this.tabDvd.TabIndex = 3;
             this.tabDvd.Text = "DVD";
             this.tabDvd.UseVisualStyleBackColor = true;
             this.tabDvd.Enter += new System.EventHandler(this.tabDvd_Enter);
+            // 
+            // btnSupprimerExemplaireDvd
+            // 
+            this.btnSupprimerExemplaireDvd.Location = new System.Drawing.Point(92, 879);
+            this.btnSupprimerExemplaireDvd.Name = "btnSupprimerExemplaireDvd";
+            this.btnSupprimerExemplaireDvd.Size = new System.Drawing.Size(75, 23);
+            this.btnSupprimerExemplaireDvd.TabIndex = 29;
+            this.btnSupprimerExemplaireDvd.Text = "Supprimer";
+            this.btnSupprimerExemplaireDvd.UseVisualStyleBackColor = true;
+            this.btnSupprimerExemplaireDvd.Click += new System.EventHandler(this.btnSupprimerExemplaireDvd_Click);
+            // 
+            // grpExemplaireInfosDvd
+            // 
+            this.grpExemplaireInfosDvd.Controls.Add(this.cbxExemplaireEtatDvdEdit);
+            this.grpExemplaireInfosDvd.Controls.Add(this.btnAnnulerExemplaireDvd);
+            this.grpExemplaireInfosDvd.Controls.Add(this.btnEnregistrerExemplaireDvd);
+            this.grpExemplaireInfosDvd.Controls.Add(this.txbExemplairePhotoDvd);
+            this.grpExemplaireInfosDvd.Controls.Add(this.txbExemplaireEtatDvd);
+            this.grpExemplaireInfosDvd.Controls.Add(this.txbNumeroExemplaireDvd);
+            this.grpExemplaireInfosDvd.Controls.Add(this.txbExemplaireDateAchatDvd);
+            this.grpExemplaireInfosDvd.Controls.Add(this.txbExemplaireIdDvd);
+            this.grpExemplaireInfosDvd.Controls.Add(this.label60);
+            this.grpExemplaireInfosDvd.Controls.Add(this.label66);
+            this.grpExemplaireInfosDvd.Controls.Add(this.label67);
+            this.grpExemplaireInfosDvd.Controls.Add(this.label68);
+            this.grpExemplaireInfosDvd.Controls.Add(this.label69);
+            this.grpExemplaireInfosDvd.Location = new System.Drawing.Point(8, 909);
+            this.grpExemplaireInfosDvd.Name = "grpExemplaireInfosDvd";
+            this.grpExemplaireInfosDvd.Size = new System.Drawing.Size(853, 223);
+            this.grpExemplaireInfosDvd.TabIndex = 27;
+            this.grpExemplaireInfosDvd.TabStop = false;
+            this.grpExemplaireInfosDvd.Text = "Informations détaillées";
+            // 
+            // cbxExemplaireEtatDvdEdit
+            // 
+            this.cbxExemplaireEtatDvdEdit.DisplayMember = "Libelle";
+            this.cbxExemplaireEtatDvdEdit.FormattingEnabled = true;
+            this.cbxExemplaireEtatDvdEdit.Location = new System.Drawing.Point(150, 96);
+            this.cbxExemplaireEtatDvdEdit.Name = "cbxExemplaireEtatDvdEdit";
+            this.cbxExemplaireEtatDvdEdit.Size = new System.Drawing.Size(193, 21);
+            this.cbxExemplaireEtatDvdEdit.TabIndex = 36;
+            this.cbxExemplaireEtatDvdEdit.ValueMember = "Id";
+            // 
+            // btnAnnulerExemplaireDvd
+            // 
+            this.btnAnnulerExemplaireDvd.Location = new System.Drawing.Point(90, 149);
+            this.btnAnnulerExemplaireDvd.Name = "btnAnnulerExemplaireDvd";
+            this.btnAnnulerExemplaireDvd.Size = new System.Drawing.Size(75, 23);
+            this.btnAnnulerExemplaireDvd.TabIndex = 35;
+            this.btnAnnulerExemplaireDvd.Text = "Annuler";
+            this.btnAnnulerExemplaireDvd.UseVisualStyleBackColor = true;
+            this.btnAnnulerExemplaireDvd.Click += new System.EventHandler(this.btnAnnulerExemplaireDvd_Click);
+            // 
+            // btnEnregistrerExemplaireDvd
+            // 
+            this.btnEnregistrerExemplaireDvd.Location = new System.Drawing.Point(9, 149);
+            this.btnEnregistrerExemplaireDvd.Name = "btnEnregistrerExemplaireDvd";
+            this.btnEnregistrerExemplaireDvd.Size = new System.Drawing.Size(75, 23);
+            this.btnEnregistrerExemplaireDvd.TabIndex = 34;
+            this.btnEnregistrerExemplaireDvd.Text = "Enregistrer";
+            this.btnEnregistrerExemplaireDvd.UseVisualStyleBackColor = true;
+            this.btnEnregistrerExemplaireDvd.Click += new System.EventHandler(this.btnEnregistrerExemplaireDvd_Click);
+            // 
+            // txbExemplairePhotoDvd
+            // 
+            this.txbExemplairePhotoDvd.Location = new System.Drawing.Point(150, 120);
+            this.txbExemplairePhotoDvd.Name = "txbExemplairePhotoDvd";
+            this.txbExemplairePhotoDvd.ReadOnly = true;
+            this.txbExemplairePhotoDvd.Size = new System.Drawing.Size(207, 20);
+            this.txbExemplairePhotoDvd.TabIndex = 28;
+            // 
+            // txbExemplaireEtatDvd
+            // 
+            this.txbExemplaireEtatDvd.Location = new System.Drawing.Point(150, 95);
+            this.txbExemplaireEtatDvd.Name = "txbExemplaireEtatDvd";
+            this.txbExemplaireEtatDvd.ReadOnly = true;
+            this.txbExemplaireEtatDvd.Size = new System.Drawing.Size(207, 20);
+            this.txbExemplaireEtatDvd.TabIndex = 27;
+            // 
+            // txbNumeroExemplaireDvd
+            // 
+            this.txbNumeroExemplaireDvd.Location = new System.Drawing.Point(150, 70);
+            this.txbNumeroExemplaireDvd.Name = "txbNumeroExemplaireDvd";
+            this.txbNumeroExemplaireDvd.ReadOnly = true;
+            this.txbNumeroExemplaireDvd.Size = new System.Drawing.Size(207, 20);
+            this.txbNumeroExemplaireDvd.TabIndex = 26;
+            // 
+            // txbExemplaireDateAchatDvd
+            // 
+            this.txbExemplaireDateAchatDvd.Location = new System.Drawing.Point(150, 45);
+            this.txbExemplaireDateAchatDvd.Name = "txbExemplaireDateAchatDvd";
+            this.txbExemplaireDateAchatDvd.ReadOnly = true;
+            this.txbExemplaireDateAchatDvd.Size = new System.Drawing.Size(207, 20);
+            this.txbExemplaireDateAchatDvd.TabIndex = 25;
+            // 
+            // txbExemplaireIdDvd
+            // 
+            this.txbExemplaireIdDvd.Location = new System.Drawing.Point(150, 20);
+            this.txbExemplaireIdDvd.Name = "txbExemplaireIdDvd";
+            this.txbExemplaireIdDvd.ReadOnly = true;
+            this.txbExemplaireIdDvd.Size = new System.Drawing.Size(100, 20);
+            this.txbExemplaireIdDvd.TabIndex = 24;
+            // 
+            // label60
+            // 
+            this.label60.AutoSize = true;
+            this.label60.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label60.Location = new System.Drawing.Point(6, 120);
+            this.label60.Name = "label60";
+            this.label60.Size = new System.Drawing.Size(48, 13);
+            this.label60.TabIndex = 22;
+            this.label60.Text = "Photo :";
+            // 
+            // label66
+            // 
+            this.label66.AutoSize = true;
+            this.label66.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label66.Location = new System.Drawing.Point(6, 45);
+            this.label66.Name = "label66";
+            this.label66.Size = new System.Drawing.Size(78, 13);
+            this.label66.TabIndex = 8;
+            this.label66.Text = "Date achat :";
+            // 
+            // label67
+            // 
+            this.label67.AutoSize = true;
+            this.label67.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label67.Location = new System.Drawing.Point(6, 20);
+            this.label67.Name = "label67";
+            this.label67.Size = new System.Drawing.Size(146, 13);
+            this.label67.TabIndex = 5;
+            this.label67.Text = "Numéro de l\'exemplaire :";
+            // 
+            // label68
+            // 
+            this.label68.AutoSize = true;
+            this.label68.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label68.Location = new System.Drawing.Point(6, 70);
+            this.label68.Name = "label68";
+            this.label68.Size = new System.Drawing.Size(58, 13);
+            this.label68.TabIndex = 9;
+            this.label68.Text = "Numero :";
+            // 
+            // label69
+            // 
+            this.label69.AutoSize = true;
+            this.label69.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label69.Location = new System.Drawing.Point(6, 95);
+            this.label69.Name = "label69";
+            this.label69.Size = new System.Drawing.Size(38, 13);
+            this.label69.TabIndex = 10;
+            this.label69.Text = "État :";
+            // 
+            // btnModifierExemplaireDvd
+            // 
+            this.btnModifierExemplaireDvd.Location = new System.Drawing.Point(11, 879);
+            this.btnModifierExemplaireDvd.Name = "btnModifierExemplaireDvd";
+            this.btnModifierExemplaireDvd.Size = new System.Drawing.Size(75, 23);
+            this.btnModifierExemplaireDvd.TabIndex = 28;
+            this.btnModifierExemplaireDvd.Text = "Modifer";
+            this.btnModifierExemplaireDvd.UseVisualStyleBackColor = true;
+            this.btnModifierExemplaireDvd.Click += new System.EventHandler(this.btnModifierExemplaireDvd_Click);
+            // 
+            // dgvExemplaireDvd
+            // 
+            this.dgvExemplaireDvd.AllowUserToAddRows = false;
+            this.dgvExemplaireDvd.AllowUserToDeleteRows = false;
+            this.dgvExemplaireDvd.AllowUserToResizeColumns = false;
+            this.dgvExemplaireDvd.AllowUserToResizeRows = false;
+            this.dgvExemplaireDvd.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvExemplaireDvd.Location = new System.Drawing.Point(11, 673);
+            this.dgvExemplaireDvd.MultiSelect = false;
+            this.dgvExemplaireDvd.Name = "dgvExemplaireDvd";
+            this.dgvExemplaireDvd.ReadOnly = true;
+            this.dgvExemplaireDvd.RowHeadersVisible = false;
+            this.dgvExemplaireDvd.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvExemplaireDvd.Size = new System.Drawing.Size(844, 200);
+            this.dgvExemplaireDvd.TabIndex = 26;
+            this.dgvExemplaireDvd.ColumnHeaderMouseClick += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.dgvExemplaireDvdListe_ColumnHeaderMouseClick);
+            this.dgvExemplaireDvd.SelectionChanged += new System.EventHandler(this.dgvExemplaireDvdListe_SelectionChanged);
             // 
             // grpDvdInfos
             // 
@@ -1032,6 +1467,16 @@ namespace MediaTekDocuments.view
             this.grpDvdRecherche.TabStop = false;
             this.grpDvdRecherche.Text = "Recherches";
             // 
+            // btnCommandesDvd
+            // 
+            this.btnCommandesDvd.Location = new System.Drawing.Point(252, 333);
+            this.btnCommandesDvd.Name = "btnCommandesDvd";
+            this.btnCommandesDvd.Size = new System.Drawing.Size(75, 23);
+            this.btnCommandesDvd.TabIndex = 24;
+            this.btnCommandesDvd.Text = "Commandes";
+            this.btnCommandesDvd.UseVisualStyleBackColor = true;
+            this.btnCommandesDvd.Click += new System.EventHandler(this.btnCommandesDvd_Click);
+            // 
             // btnSupprimerDvd
             // 
             this.btnSupprimerDvd.Location = new System.Drawing.Point(171, 334);
@@ -1220,7 +1665,7 @@ namespace MediaTekDocuments.view
             this.tabRevues.Location = new System.Drawing.Point(4, 22);
             this.tabRevues.Name = "tabRevues";
             this.tabRevues.Padding = new System.Windows.Forms.Padding(3);
-            this.tabRevues.Size = new System.Drawing.Size(875, 667);
+            this.tabRevues.Size = new System.Drawing.Size(875, 1168);
             this.tabRevues.TabIndex = 1;
             this.tabRevues.Text = "Revues";
             this.tabRevues.UseVisualStyleBackColor = true;
@@ -1492,6 +1937,16 @@ namespace MediaTekDocuments.view
             this.grpRevuesRecherche.TabStop = false;
             this.grpRevuesRecherche.Text = "Recherches";
             // 
+            // btnCommandesRevue
+            // 
+            this.btnCommandesRevue.Location = new System.Drawing.Point(252, 333);
+            this.btnCommandesRevue.Name = "btnCommandesRevue";
+            this.btnCommandesRevue.Size = new System.Drawing.Size(75, 23);
+            this.btnCommandesRevue.TabIndex = 24;
+            this.btnCommandesRevue.Text = "Commandes";
+            this.btnCommandesRevue.UseVisualStyleBackColor = true;
+            this.btnCommandesRevue.Click += new System.EventHandler(this.btnCommandesRevue_Click);
+            // 
             // btnSupprimerRevue
             // 
             this.btnSupprimerRevue.Location = new System.Drawing.Point(171, 333);
@@ -1675,11 +2130,14 @@ namespace MediaTekDocuments.view
             // 
             // tabReceptionRevue
             // 
+            this.tabReceptionRevue.Controls.Add(this.btnSupprimerExemplaireRevue);
+            this.tabReceptionRevue.Controls.Add(this.grpExemplaireInfosRevue);
+            this.tabReceptionRevue.Controls.Add(this.btnModifierExemplaireRevue);
             this.tabReceptionRevue.Controls.Add(this.grpReceptionExemplaire);
             this.tabReceptionRevue.Controls.Add(this.grpReceptionRevue);
             this.tabReceptionRevue.Location = new System.Drawing.Point(4, 22);
             this.tabReceptionRevue.Name = "tabReceptionRevue";
-            this.tabReceptionRevue.Size = new System.Drawing.Size(875, 667);
+            this.tabReceptionRevue.Size = new System.Drawing.Size(875, 1168);
             this.tabReceptionRevue.TabIndex = 4;
             this.tabReceptionRevue.Text = "Parutions des revues";
             this.tabReceptionRevue.UseVisualStyleBackColor = true;
@@ -1697,7 +2155,7 @@ namespace MediaTekDocuments.view
             this.grpReceptionExemplaire.Controls.Add(this.label17);
             this.grpReceptionExemplaire.Controls.Add(this.dtpReceptionExemplaireDate);
             this.grpReceptionExemplaire.Controls.Add(this.label16);
-            this.grpReceptionExemplaire.Location = new System.Drawing.Point(8, 380);
+            this.grpReceptionExemplaire.Location = new System.Drawing.Point(8, 639);
             this.grpReceptionExemplaire.Name = "grpReceptionExemplaire";
             this.grpReceptionExemplaire.Size = new System.Drawing.Size(859, 244);
             this.grpReceptionExemplaire.TabIndex = 16;
@@ -2054,46 +2512,181 @@ namespace MediaTekDocuments.view
             this.btnReceptionRechercher.UseVisualStyleBackColor = true;
             this.btnReceptionRechercher.Click += new System.EventHandler(this.btnReceptionRechercher_Click);
             // 
-            // btnCommandesLivre
+            // btnSupprimerExemplaireRevue
             // 
-            this.btnCommandesLivre.Location = new System.Drawing.Point(252, 329);
-            this.btnCommandesLivre.Name = "btnCommandesLivre";
-            this.btnCommandesLivre.Size = new System.Drawing.Size(75, 23);
-            this.btnCommandesLivre.TabIndex = 23;
-            this.btnCommandesLivre.Text = "Commandes";
-            this.btnCommandesLivre.UseVisualStyleBackColor = true;
-            this.btnCommandesLivre.Click += new System.EventHandler(this.btnCommandesLivre_Click);
+            this.btnSupprimerExemplaireRevue.Location = new System.Drawing.Point(92, 380);
+            this.btnSupprimerExemplaireRevue.Name = "btnSupprimerExemplaireRevue";
+            this.btnSupprimerExemplaireRevue.Size = new System.Drawing.Size(75, 23);
+            this.btnSupprimerExemplaireRevue.TabIndex = 32;
+            this.btnSupprimerExemplaireRevue.Text = "Supprimer";
+            this.btnSupprimerExemplaireRevue.UseVisualStyleBackColor = true;
+            this.btnSupprimerExemplaireRevue.Click += new System.EventHandler(this.btnSupprimerExemplaireRevue_Click);
             // 
-            // btnCommandesDvd
+            // grpExemplaireInfosRevue
             // 
-            this.btnCommandesDvd.Location = new System.Drawing.Point(252, 333);
-            this.btnCommandesDvd.Name = "btnCommandesDvd";
-            this.btnCommandesDvd.Size = new System.Drawing.Size(75, 23);
-            this.btnCommandesDvd.TabIndex = 24;
-            this.btnCommandesDvd.Text = "Commandes";
-            this.btnCommandesDvd.UseVisualStyleBackColor = true;
-            this.btnCommandesDvd.Click += new System.EventHandler(this.btnCommandesDvd_Click);
+            this.grpExemplaireInfosRevue.Controls.Add(this.cbxExemplaireEtatRevueEdit);
+            this.grpExemplaireInfosRevue.Controls.Add(this.btnAnnulerExemplaireRevue);
+            this.grpExemplaireInfosRevue.Controls.Add(this.btnEnregistrerExemplaireRevue);
+            this.grpExemplaireInfosRevue.Controls.Add(this.txbExemplairePhotoRevue);
+            this.grpExemplaireInfosRevue.Controls.Add(this.txbExemplaireEtatRevue);
+            this.grpExemplaireInfosRevue.Controls.Add(this.txbNumeroExemplaireRevue);
+            this.grpExemplaireInfosRevue.Controls.Add(this.txbExemplaireDateAchatRevue);
+            this.grpExemplaireInfosRevue.Controls.Add(this.txbExemplaireIdRevue);
+            this.grpExemplaireInfosRevue.Controls.Add(this.label70);
+            this.grpExemplaireInfosRevue.Controls.Add(this.label71);
+            this.grpExemplaireInfosRevue.Controls.Add(this.label72);
+            this.grpExemplaireInfosRevue.Controls.Add(this.label73);
+            this.grpExemplaireInfosRevue.Controls.Add(this.label74);
+            this.grpExemplaireInfosRevue.Location = new System.Drawing.Point(8, 410);
+            this.grpExemplaireInfosRevue.Name = "grpExemplaireInfosRevue";
+            this.grpExemplaireInfosRevue.Size = new System.Drawing.Size(853, 223);
+            this.grpExemplaireInfosRevue.TabIndex = 30;
+            this.grpExemplaireInfosRevue.TabStop = false;
+            this.grpExemplaireInfosRevue.Text = "Informations détaillées";
             // 
-            // btnCommandesRevue
+            // cbxExemplaireEtatRevueEdit
             // 
-            this.btnCommandesRevue.Location = new System.Drawing.Point(252, 333);
-            this.btnCommandesRevue.Name = "btnCommandesRevue";
-            this.btnCommandesRevue.Size = new System.Drawing.Size(75, 23);
-            this.btnCommandesRevue.TabIndex = 24;
-            this.btnCommandesRevue.Text = "Commandes";
-            this.btnCommandesRevue.UseVisualStyleBackColor = true;
-            this.btnCommandesRevue.Click += new System.EventHandler(this.btnCommandesRevue_Click);
+            this.cbxExemplaireEtatRevueEdit.DisplayMember = "Libelle";
+            this.cbxExemplaireEtatRevueEdit.FormattingEnabled = true;
+            this.cbxExemplaireEtatRevueEdit.Location = new System.Drawing.Point(150, 96);
+            this.cbxExemplaireEtatRevueEdit.Name = "cbxExemplaireEtatRevueEdit";
+            this.cbxExemplaireEtatRevueEdit.Size = new System.Drawing.Size(193, 21);
+            this.cbxExemplaireEtatRevueEdit.TabIndex = 36;
+            this.cbxExemplaireEtatRevueEdit.ValueMember = "Id";
+            // 
+            // btnAnnulerExemplaireRevue
+            // 
+            this.btnAnnulerExemplaireRevue.Location = new System.Drawing.Point(90, 149);
+            this.btnAnnulerExemplaireRevue.Name = "btnAnnulerExemplaireRevue";
+            this.btnAnnulerExemplaireRevue.Size = new System.Drawing.Size(75, 23);
+            this.btnAnnulerExemplaireRevue.TabIndex = 35;
+            this.btnAnnulerExemplaireRevue.Text = "Annuler";
+            this.btnAnnulerExemplaireRevue.UseVisualStyleBackColor = true;
+            this.btnAnnulerExemplaireRevue.Click += new System.EventHandler(this.btnAnnulerExemplaireRevue_Click);
+            // 
+            // btnEnregistrerExemplaireRevue
+            // 
+            this.btnEnregistrerExemplaireRevue.Location = new System.Drawing.Point(9, 149);
+            this.btnEnregistrerExemplaireRevue.Name = "btnEnregistrerExemplaireRevue";
+            this.btnEnregistrerExemplaireRevue.Size = new System.Drawing.Size(75, 23);
+            this.btnEnregistrerExemplaireRevue.TabIndex = 34;
+            this.btnEnregistrerExemplaireRevue.Text = "Enregistrer";
+            this.btnEnregistrerExemplaireRevue.UseVisualStyleBackColor = true;
+            this.btnEnregistrerExemplaireRevue.Click += new System.EventHandler(this.btnEnregistrerExemplaireRevue_Click);
+            // 
+            // txbExemplairePhotoRevue
+            // 
+            this.txbExemplairePhotoRevue.Location = new System.Drawing.Point(150, 120);
+            this.txbExemplairePhotoRevue.Name = "txbExemplairePhotoRevue";
+            this.txbExemplairePhotoRevue.ReadOnly = true;
+            this.txbExemplairePhotoRevue.Size = new System.Drawing.Size(207, 20);
+            this.txbExemplairePhotoRevue.TabIndex = 28;
+            // 
+            // txbExemplaireEtatRevue
+            // 
+            this.txbExemplaireEtatRevue.Location = new System.Drawing.Point(150, 95);
+            this.txbExemplaireEtatRevue.Name = "txbExemplaireEtatRevue";
+            this.txbExemplaireEtatRevue.ReadOnly = true;
+            this.txbExemplaireEtatRevue.Size = new System.Drawing.Size(207, 20);
+            this.txbExemplaireEtatRevue.TabIndex = 27;
+            // 
+            // txbNumeroExemplaireRevue
+            // 
+            this.txbNumeroExemplaireRevue.Location = new System.Drawing.Point(150, 70);
+            this.txbNumeroExemplaireRevue.Name = "txbNumeroExemplaireRevue";
+            this.txbNumeroExemplaireRevue.ReadOnly = true;
+            this.txbNumeroExemplaireRevue.Size = new System.Drawing.Size(207, 20);
+            this.txbNumeroExemplaireRevue.TabIndex = 26;
+            // 
+            // txbExemplaireDateAchatRevue
+            // 
+            this.txbExemplaireDateAchatRevue.Location = new System.Drawing.Point(150, 45);
+            this.txbExemplaireDateAchatRevue.Name = "txbExemplaireDateAchatRevue";
+            this.txbExemplaireDateAchatRevue.ReadOnly = true;
+            this.txbExemplaireDateAchatRevue.Size = new System.Drawing.Size(207, 20);
+            this.txbExemplaireDateAchatRevue.TabIndex = 25;
+            // 
+            // txbExemplaireIdRevue
+            // 
+            this.txbExemplaireIdRevue.Location = new System.Drawing.Point(150, 20);
+            this.txbExemplaireIdRevue.Name = "txbExemplaireIdRevue";
+            this.txbExemplaireIdRevue.ReadOnly = true;
+            this.txbExemplaireIdRevue.Size = new System.Drawing.Size(100, 20);
+            this.txbExemplaireIdRevue.TabIndex = 24;
+            // 
+            // label70
+            // 
+            this.label70.AutoSize = true;
+            this.label70.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label70.Location = new System.Drawing.Point(6, 120);
+            this.label70.Name = "label70";
+            this.label70.Size = new System.Drawing.Size(48, 13);
+            this.label70.TabIndex = 22;
+            this.label70.Text = "Photo :";
+            // 
+            // label71
+            // 
+            this.label71.AutoSize = true;
+            this.label71.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label71.Location = new System.Drawing.Point(6, 45);
+            this.label71.Name = "label71";
+            this.label71.Size = new System.Drawing.Size(78, 13);
+            this.label71.TabIndex = 8;
+            this.label71.Text = "Date achat :";
+            // 
+            // label72
+            // 
+            this.label72.AutoSize = true;
+            this.label72.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label72.Location = new System.Drawing.Point(6, 20);
+            this.label72.Name = "label72";
+            this.label72.Size = new System.Drawing.Size(146, 13);
+            this.label72.TabIndex = 5;
+            this.label72.Text = "Numéro de l\'exemplaire :";
+            // 
+            // label73
+            // 
+            this.label73.AutoSize = true;
+            this.label73.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label73.Location = new System.Drawing.Point(6, 70);
+            this.label73.Name = "label73";
+            this.label73.Size = new System.Drawing.Size(58, 13);
+            this.label73.TabIndex = 9;
+            this.label73.Text = "Numero :";
+            // 
+            // label74
+            // 
+            this.label74.AutoSize = true;
+            this.label74.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label74.Location = new System.Drawing.Point(6, 95);
+            this.label74.Name = "label74";
+            this.label74.Size = new System.Drawing.Size(38, 13);
+            this.label74.TabIndex = 10;
+            this.label74.Text = "État :";
+            // 
+            // btnModifierExemplaireRevue
+            // 
+            this.btnModifierExemplaireRevue.Location = new System.Drawing.Point(11, 380);
+            this.btnModifierExemplaireRevue.Name = "btnModifierExemplaireRevue";
+            this.btnModifierExemplaireRevue.Size = new System.Drawing.Size(75, 23);
+            this.btnModifierExemplaireRevue.TabIndex = 31;
+            this.btnModifierExemplaireRevue.Text = "Modifer";
+            this.btnModifierExemplaireRevue.UseVisualStyleBackColor = true;
+            this.btnModifierExemplaireRevue.Click += new System.EventHandler(this.btnModifierExemplaireRevue_Click);
             // 
             // FrmMediatek
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(883, 693);
+            this.ClientSize = new System.Drawing.Size(883, 1194);
             this.Controls.Add(this.tabOngletsApplication);
             this.Name = "FrmMediatek";
             this.Text = "Gestion des documents de la médiathèque";
             this.tabOngletsApplication.ResumeLayout(false);
             this.tabLivres.ResumeLayout(false);
+            this.grpExemplaireInfos.ResumeLayout(false);
+            this.grpExemplaireInfos.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvExemplaireLivre)).EndInit();
             this.grpLivresInfos.ResumeLayout(false);
             this.grpLivresInfos.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pcbLivresImage)).EndInit();
@@ -2101,6 +2694,9 @@ namespace MediaTekDocuments.view
             this.grpLivresRecherche.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvLivresListe)).EndInit();
             this.tabDvd.ResumeLayout(false);
+            this.grpExemplaireInfosDvd.ResumeLayout(false);
+            this.grpExemplaireInfosDvd.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvExemplaireDvd)).EndInit();
             this.grpDvdInfos.ResumeLayout(false);
             this.grpDvdInfos.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pcbDvdImage)).EndInit();
@@ -2123,6 +2719,8 @@ namespace MediaTekDocuments.view
             ((System.ComponentModel.ISupportInitialize)(this.pcbReceptionExemplaireRevueImage)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvReceptionExemplairesListe)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pcbReceptionRevueImage)).EndInit();
+            this.grpExemplaireInfosRevue.ResumeLayout(false);
+            this.grpExemplaireInfosRevue.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -2305,6 +2903,56 @@ namespace MediaTekDocuments.view
         private System.Windows.Forms.Button btnCommandesLivre;
         private System.Windows.Forms.Button btnCommandesDvd;
         private System.Windows.Forms.Button btnCommandesRevue;
+        private System.Windows.Forms.DataGridView dgvExemplaireLivre;
+        private System.Windows.Forms.GroupBox grpExemplaireInfos;
+        private System.Windows.Forms.ComboBox cbxExemplaireEtatEdit;
+        private System.Windows.Forms.Button btnAnnulerExemplaire;
+        private System.Windows.Forms.Button btnEnregistrerExemplaire;
+        private System.Windows.Forms.TextBox txbPhotoExemplaires;
+        private System.Windows.Forms.TextBox txbExemplaireEtat;
+        private System.Windows.Forms.TextBox txbNumeroExemplaire;
+        private System.Windows.Forms.TextBox txbExemplaireDateAchat;
+        private System.Windows.Forms.TextBox txbExemplaireId;
+        private System.Windows.Forms.Label label61;
+        private System.Windows.Forms.Label label62;
+        private System.Windows.Forms.Label label63;
+        private System.Windows.Forms.Label label64;
+        private System.Windows.Forms.Label label65;
+        private System.Windows.Forms.Button btnSupprimerExemplaire;
+        private System.Windows.Forms.Button btnModifierExemplaire;
+        private System.Windows.Forms.Button btnSupprimerExemplaireDvd;
+        private System.Windows.Forms.GroupBox grpExemplaireInfosDvd;
+        private System.Windows.Forms.ComboBox cbxExemplaireEtatDvdEdit;
+        private System.Windows.Forms.Button btnAnnulerExemplaireDvd;
+        private System.Windows.Forms.Button btnEnregistrerExemplaireDvd;
+        private System.Windows.Forms.TextBox txbExemplairePhotoDvd;
+        private System.Windows.Forms.TextBox txbExemplaireEtatDvd;
+        private System.Windows.Forms.TextBox txbNumeroExemplaireDvd;
+        private System.Windows.Forms.TextBox txbExemplaireDateAchatDvd;
+        private System.Windows.Forms.TextBox txbExemplaireIdDvd;
+        private System.Windows.Forms.Label label60;
+        private System.Windows.Forms.Label label66;
+        private System.Windows.Forms.Label label67;
+        private System.Windows.Forms.Label label68;
+        private System.Windows.Forms.Label label69;
+        private System.Windows.Forms.Button btnModifierExemplaireDvd;
+        private System.Windows.Forms.DataGridView dgvExemplaireDvd;
+        private System.Windows.Forms.Button btnSupprimerExemplaireRevue;
+        private System.Windows.Forms.GroupBox grpExemplaireInfosRevue;
+        private System.Windows.Forms.ComboBox cbxExemplaireEtatRevueEdit;
+        private System.Windows.Forms.Button btnAnnulerExemplaireRevue;
+        private System.Windows.Forms.Button btnEnregistrerExemplaireRevue;
+        private System.Windows.Forms.TextBox txbExemplairePhotoRevue;
+        private System.Windows.Forms.TextBox txbExemplaireEtatRevue;
+        private System.Windows.Forms.TextBox txbNumeroExemplaireRevue;
+        private System.Windows.Forms.TextBox txbExemplaireDateAchatRevue;
+        private System.Windows.Forms.TextBox txbExemplaireIdRevue;
+        private System.Windows.Forms.Label label70;
+        private System.Windows.Forms.Label label71;
+        private System.Windows.Forms.Label label72;
+        private System.Windows.Forms.Label label73;
+        private System.Windows.Forms.Label label74;
+        private System.Windows.Forms.Button btnModifierExemplaireRevue;
     }
 }
 

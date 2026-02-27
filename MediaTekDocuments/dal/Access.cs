@@ -113,6 +113,16 @@ namespace MediaTekDocuments.dal
             IEnumerable<Suivi> lesSuivis = TraitementRecup<Suivi>(GET, "suivi", null);
             return new List<Categorie>(lesSuivis);
         }
+        
+        /// <summary>
+        /// Retourne toutes les catégories de suivis à partir de la BDD
+        /// </summary>
+        /// <returns>Liste d'objets Suivi</returns>
+        public List<Categorie> GetAllEtats()
+        {
+            IEnumerable<Etat> lesEtats = TraitementRecup<Etat>(GET, "etat", null);
+            return new List<Categorie>(lesEtats);
+        }
 
         /// <summary>
         /// Retourne toutes les livres à partir de la BDD
@@ -197,7 +207,12 @@ namespace MediaTekDocuments.dal
         public List<Exemplaire> GetExemplairesRevue(string idDocument)
         {
             String jsonIdDocument = convertToJson("id", idDocument);
+            List<Categorie> etats = GetAllEtats();
             List<Exemplaire> lesExemplaires = TraitementRecup<Exemplaire>(GET, "exemplaire/" + jsonIdDocument, null);
+            for(int i = 0; i < lesExemplaires.Count; i++)
+            {
+                lesExemplaires[i].Etat = etats.Find(e => e.Id.Equals(lesExemplaires[i].IdEtat)).Libelle;
+            }
             return lesExemplaires;
         }
 
@@ -219,6 +234,61 @@ namespace MediaTekDocuments.dal
                 Console.WriteLine(ex.Message);
             }
             return false;
+        }
+
+        /// <summary>
+        /// Modifie l'état d'un exemplaire en base de données
+        /// </summary>
+        /// <param name="idDocument">id du document (livre, dvd, revue)</param>
+        /// <param name="numero">numéro de l'exemplaire</param>
+        /// <param name="idEtat">nouvel id d'état</param>
+        /// <returns>true si la modification a réussi</returns>
+        public bool ModifierEtatExemplaire(Exemplaire exemplaire)
+        {
+            try
+            {
+                string jsonEtat = JsonConvert.SerializeObject(new
+                { 
+                    id = exemplaire.Id,
+                    numero = exemplaire.Numero,
+                    idEtat = exemplaire.IdEtat,
+                    dateAchat = exemplaire.DateAchat.ToString("yyyy-MM-dd"),
+                    photo = exemplaire.Photo,
+                });
+                Console.WriteLine(jsonEtat);
+                List<Exemplaire> liste = TraitementRecup<Exemplaire>(PUT, "exemplaire/" + exemplaire.Id, "champs=" + jsonEtat);
+                return liste != null;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Supprime un exemplaire en base de données
+        /// </summary>
+        /// <param name="idDocument">id du document (livre, dvd, revue)</param>
+        /// <param name="numero">numéro de l'exemplaire à supprimer</param>
+        /// <returns>true si la suppression a réussi</returns>
+        public bool SupprimerExemplaire(string idDocument, int numero)
+        {
+            try
+            {
+                string jsonExemplaire = JsonConvert.SerializeObject(new 
+                { 
+                    id = idDocument, 
+                    numero = numero 
+                });
+                List<Exemplaire> liste = TraitementRecup<Exemplaire>(DELETE, "exemplaire/" + jsonExemplaire, null);
+                return liste != null;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return false;
+            }
         }
 
         public bool AjouterDocument(Document doc, string type)

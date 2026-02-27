@@ -11,14 +11,16 @@ namespace MediaTekDocuments.model
         public string Photo { get; set; }
         public DateTime DateAchat { get; set; }
         public string IdEtat { get; set; }
+        public string Etat { get; set; }
         public string Id { get; set; }
 
-        public Exemplaire(int numero, DateTime dateAchat, string photo, string idEtat, string idDocument)
+        public Exemplaire(int numero, DateTime dateAchat, string photo, string idEtat, string etat, string idDocument)
         {
             this.Numero = numero;
             this.DateAchat = dateAchat;
             this.Photo = photo;
             this.IdEtat = idEtat;
+            this.Etat = etat;
             this.Id = idDocument;
         }
 

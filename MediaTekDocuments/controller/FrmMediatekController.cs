@@ -88,6 +88,15 @@ namespace MediaTekDocuments.controller
         }
 
         /// <summary>
+        /// getter sur les etats
+        /// </summary>
+        /// <returns>Liste d'objets etat</returns>
+        public List<Categorie> GetAllEtats()
+        {
+            return access.GetAllEtats();
+        }
+
+        /// <summary>
         /// getter sur les commandes
         /// </summary>
         /// <returns>Liste d'objets Commande</returns>
@@ -125,6 +134,27 @@ namespace MediaTekDocuments.controller
         public bool CreerExemplaire(Exemplaire exemplaire)
         {
             return access.CreerExemplaire(exemplaire);
+        }
+
+        /// <summary>
+        /// Modifie l'état d'un exemplaire en base de données
+        /// </summary>
+        /// <param name="exemplaire">exemplaire</param>
+        /// <returns>true si la modification a réussi</returns>
+        public bool ModifierEtatExemplaire(Exemplaire exemplaire)
+        {
+            return access.ModifierEtatExemplaire(exemplaire);
+        }
+
+        /// <summary>
+        /// Supprime un exemplaire en base de données
+        /// </summary>
+        /// <param name="idDocument">id du document auquel appartient l'exemplaire</param>
+        /// <param name="numero">numéro de l'exemplaire à supprimer</param>
+        /// <returns>true si la suppression a réussi</returns>
+        public bool SupprimerExemplaire(string idDocument, int numero)
+        {
+            return access.SupprimerExemplaire(idDocument, numero);
         }
 
         /// <summary>
