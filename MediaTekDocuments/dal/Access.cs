@@ -75,6 +75,49 @@ namespace MediaTekDocuments.dal
         }
 
         /// <summary>
+        /// Authentifier un utilisateur.
+        /// </summary>
+        /// <param name="login">login saisi dans le formulaire</param>
+        /// <param name="pwd">mot de passe saisi dans le formulaire</param>
+        /// <returns>Objet Utilisateur si authentification réussie, null sinon</returns>
+        public Utilisateur GetUtilisateur(string login, string pwd)
+        {
+            try
+            {
+                string jsonLogin = convertToJson("login", login);
+                List<Utilisateur> liste = TraitementRecup<Utilisateur>(GET, "utilisateur/" + jsonLogin, null);
+
+                if (liste == null || liste.Count == 0)
+                    return null;
+
+                Utilisateur utilisateur = liste[0];
+
+                if (!utilisateur.Password.Equals(pwd))
+                    return null;
+
+                List<Service> services = GetAllServices();
+                Service srv = services.Find(s => s.Id.Equals(utilisateur.IdService));
+                utilisateur.Service = srv != null ? srv.Nom : "";
+
+                return utilisateur;
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Retourne tous les services enregistrés en base de données
+        /// </summary>
+        /// <returns>Liste d'objets Service</returns>
+        public List<Service> GetAllServices()
+        {
+            return TraitementRecup<Service>(GET, "service", null);
+        }
+
+        /// <summary>
         /// Retourne tous les genres à partir de la BDD
         /// </summary>
         /// <returns>Liste d'objets Genre</returns>

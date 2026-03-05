@@ -36,10 +36,12 @@ namespace MediaTekDocuments.view
         /// <summary>
         /// Constructeur : création du contrôleur lié à ce formulaire
         /// </summary>
-        internal FrmMediatek()
+        internal FrmMediatek(Utilisateur utilisateur)
         {
             InitializeComponent();
             this.controller = new FrmMediatekController();
+
+            AppliquerDroitsAcces(utilisateur);
 
             List<Abonnement> alertes = controller.GetAbonnementsFinProche();
 
@@ -55,6 +57,38 @@ namespace MediaTekDocuments.view
                 MessageBox.Show(message, "Alerte abonnements");
             }
             
+        }
+
+        /// <summary>
+        /// Applique les restrictions d'interface selon le service de l'utilisateur.
+        /// </summary>
+        private void AppliquerDroitsAcces(Utilisateur utilisateur)
+        {
+            bool lectureSeule = utilisateur.Service.Equals("Prêts", StringComparison.OrdinalIgnoreCase);
+
+            if (lectureSeule)
+            {
+                btnAjoutLivre.Visible = false;
+                btnModifierLivre.Visible = false;
+                btnSupprimerLivre.Visible = false;
+                btnCommandesLivre.Visible = false;
+                btnModifierExemplaire.Visible = false;
+                btnSupprimerExemplaire.Visible = false;
+
+                btnAjoutDvd.Visible = false;
+                btnModifierDvd.Visible = false;
+                btnSupprimerDvd.Visible = false;
+                btnCommandesDvd.Visible = false;
+                btnModifierExemplaireDvd.Visible = false;
+                btnSupprimerExemplaireDvd.Visible = false;
+
+                btnAjoutRevue.Visible = false;
+                btnModifierRevue.Visible = false;
+                btnSupprimerRevue.Visible = false;
+                btnCommandesRevue.Visible = false;
+                tabReceptionRevue.Enabled = false;
+            }
+            // Administratif et Admin : rien à masquer (accès complet)
         }
 
         /// <summary>

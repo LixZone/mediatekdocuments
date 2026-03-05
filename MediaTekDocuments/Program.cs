@@ -1,4 +1,5 @@
-﻿using MediaTekDocuments.view;
+﻿using MediaTekDocuments.model;
+using MediaTekDocuments.view;
 using System;
 using System.Windows.Forms;
 
@@ -14,7 +15,15 @@ namespace MediaTekDocuments
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new FrmMediatek());
+
+            FrmAuthentification frmAuthentification = new FrmAuthentification();
+            if (frmAuthentification.ShowDialog() == DialogResult.OK)
+            {
+                Utilisateur utilisateur = frmAuthentification.UtilisateurConnecte;
+
+                FrmMediatek frmMediatek = new FrmMediatek(utilisateur);
+                Application.Run(frmMediatek);
+            }
         }
     }
 }

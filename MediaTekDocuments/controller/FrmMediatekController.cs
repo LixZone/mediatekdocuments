@@ -319,5 +319,16 @@ namespace MediaTekDocuments.controller
                 .OrderBy(a => a.DateFinAbonnement)
                 .ToList();
         }
+
+        /// <summary>
+        /// Authentifier un utilisateur avec son login et son mot de passe.
+        /// </summary>
+        /// <param name="login">login saisi</param>
+        /// <param name="pwd">mot de passe saisi</param>
+        /// <returns>Objet Utilisateur si authentification réussie sinon null</returns>
+        public Utilisateur ControlerAuthentification(string login, string pwd)
+        {
+            return access.GetUtilisateur(login, pwd);
+        }
     }
 }
