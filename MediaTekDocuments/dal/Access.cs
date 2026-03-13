@@ -6,7 +6,7 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using Newtonsoft.Json.Linq;
 using System.Configuration;
-using System.Linq;
+using Serilog;
 
 namespace MediaTekDocuments.dal
 {
@@ -15,10 +15,6 @@ namespace MediaTekDocuments.dal
     /// </summary>
     public class Access
     {
-        /// <summary>
-        /// adresse de l'API
-        /// </summary>
-        private static readonly string uriApi = "http://localhost/rest_mediatekdocuments/";
         /// <summary>
         /// instance unique de la classe
         /// </summary>
@@ -48,15 +44,20 @@ namespace MediaTekDocuments.dal
         /// </summary>
         private Access()
         {
-            String authenticationString;
+            string uriApi = ConfigurationManager.AppSettings["ApiUri"];
+            string authenticationString = ConfigurationManager.AppSettings["ApiAuthentication"];
             try
             {
-                authenticationString = "admin:adminpwd";
+                Log.Logger = new LoggerConfiguration()
+                .MinimumLevel.Verbose()
+                .WriteTo.Console()
+                .WriteTo.File("logs/log.txt", rollingInterval: RollingInterval.Day)
+                .CreateLogger();
                 api = ApiRest.GetInstance(uriApi, authenticationString);
             }
             catch (Exception e)
             {
-                Console.WriteLine(e.Message);
+                Log.Fatal("Access.Access catch erreur={1}", e.Message);
                 Environment.Exit(0);
             }
         }
@@ -88,22 +89,28 @@ namespace MediaTekDocuments.dal
                 List<Utilisateur> liste = TraitementRecup<Utilisateur>(GET, "utilisateur/" + jsonLogin, null);
 
                 if (liste == null || liste.Count == 0)
+                {
+                    Log.Warning("Access.GetUtilisateur : login '{Login}' introuvable.", login);
                     return null;
+                }
 
                 Utilisateur utilisateur = liste[0];
 
                 if (!utilisateur.Password.Equals(pwd))
+                {
+                    Log.Warning("Access.GetUtilisateur : mot de passe incorrect pour '{Login}'.", login);
                     return null;
+                }
 
                 List<Service> services = GetAllServices();
                 Service srv = services.Find(s => s.Id.Equals(utilisateur.IdService));
                 utilisateur.Service = srv != null ? srv.Nom : "";
-
+                Log.Information("Access.GetUtilisateur : '{Login}' authentifié, service '{Service}'.", login, utilisateur.Service);
                 return utilisateur;
             }
             catch (Exception e)
             {
-                Console.WriteLine(e.Message);
+                Log.Error("Access.GetUtilisateur : erreur pour '{Login}'. {Message}", login, e.Message);
                 return null;
             }
         }
@@ -298,13 +305,13 @@ namespace MediaTekDocuments.dal
                     dateAchat = exemplaire.DateAchat.ToString("yyyy-MM-dd"),
                     photo = exemplaire.Photo,
                 });
-                Console.WriteLine(jsonEtat);
+                Log.Debug("Access.ModifierEtatExemplaire : {Json}", jsonEtat);
                 List<Exemplaire> liste = TraitementRecup<Exemplaire>(PUT, "exemplaire/" + exemplaire.Id, "champs=" + jsonEtat);
                 return liste != null;
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                Log.Error("Access.ModifierEtatExemplaire : {Message}", ex.Message);
                 return false;
             }
         }
@@ -329,7 +336,7 @@ namespace MediaTekDocuments.dal
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                Log.Error("Access.SupprimerExemplaire : {Message}", ex.Message);
                 return false;
             }
         }
@@ -403,7 +410,7 @@ namespace MediaTekDocuments.dal
             }
             catch (Exception e)
             {
-                Console.WriteLine(e.Message);
+                Log.Error("Access.AjouterDocument : {Message}", e.Message);
                 return false;
             }
         }
@@ -420,9 +427,8 @@ namespace MediaTekDocuments.dal
                     idpublic = doc.IdPublic,
                     idrayon = doc.IdRayon
                 });
-                Console.WriteLine(doc.Id);
+                Log.Debug("Access.ModifierDocument id={Id} json={Json}", doc.Id, jsonDoc);
 
-                Console.WriteLine(jsonDoc);
                 var resDoc = TraitementRecup<Document>(PUT, "document/" + doc.Id, "champs=" + jsonDoc);
 
                 Console.WriteLine(doc.IdPublic);
@@ -465,7 +471,7 @@ namespace MediaTekDocuments.dal
             }
             catch (Exception e)
             {
-                Console.WriteLine(e.Message);
+                Log.Error("Access.ModifierDocument : {Message}", e.Message);
                 return false;
             }
         }
@@ -504,7 +510,7 @@ namespace MediaTekDocuments.dal
             }
             catch (Exception e)
             {
-                Console.WriteLine(e.Message);
+                Log.Error("Access.SupprimerDocument id={Id} : {Message}", id, e.Message);
                 return false;
             }
         }
@@ -551,7 +557,7 @@ namespace MediaTekDocuments.dal
             }
             catch (Exception e)
             {
-                Console.WriteLine(e.Message);
+                Log.Error("Access.AjouterCommande : {Message}", e.Message);
                 return false;
             }
         }
@@ -580,7 +586,7 @@ namespace MediaTekDocuments.dal
             }
             catch (Exception e)
             {
-                Console.WriteLine(e.Message);
+                Log.Error("Access.AjouterAbonnement : {Message}", e.Message);
                 return false;
             }
         }
@@ -608,7 +614,7 @@ namespace MediaTekDocuments.dal
             }
             catch (Exception e)
             {
-                Console.WriteLine(e.Message);
+                Log.Error("Access.ModifierSuiviCommande : {Message}", e.Message);
                 return false;
             }
         }
@@ -625,7 +631,7 @@ namespace MediaTekDocuments.dal
             }
             catch (Exception e)
             {
-                Console.WriteLine(e.Message);
+                Log.Error("Access.SupprimerCommande : {Message}", e.Message);
                 return false;
             }
         }
@@ -651,7 +657,7 @@ namespace MediaTekDocuments.dal
             }
             catch (Exception e)
             {
-                Console.WriteLine(e.Message);
+                Log.Error("Access.SupprimerAbonnement : {Message}", e.Message);
                 return false;
             }
         }
@@ -690,11 +696,11 @@ namespace MediaTekDocuments.dal
                 }
                 else
                 {
-                    Console.WriteLine("code erreur = " + code + " Methode = " + methode + message + " message = " + (String)retour["message"] + parametres);
+                    Log.Warning("Access.TraitementRecup : code={Code} methode={Methode} message={Message} retour={Retour}", code, methode, message, (string)retour["message"]);
                 }
             }catch(Exception e)
             {
-                Console.WriteLine("Erreur lors de l'accès à l'API : "+e.Message);
+                Log.Fatal("Access.TraitementRecup : erreur d'accès à l'API. {Message}", e.Message);
                 Environment.Exit(0);
             }
             return liste;
