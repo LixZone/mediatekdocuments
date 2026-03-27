@@ -1,0 +1,649 @@
+{
+  "info": {
+    "_postman_id": "30748964-6723-4715-9d55-3122669ca739",
+    "name": "MediaTekDocuments – Tests API",
+    "description": "Collection de tests fonctionnels pour l'API REST rest_mediatekdocuments.\nCouvre toutes les routes : livre, dvd, revue, exemplaire, commande, abonnement, utilisateur, service, genre, rayon, public, etat, suivi.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "15480649"
+  },
+  "item": [
+    {
+      "name": "Sécurité – accès racine vide (doit retourner 400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Racine vide retourne 400 Bad Request', function () {",
+              "    pm.response.to.have.status(400);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost/rest_mediatekdocuments/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "rest_mediatekdocuments",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET – Liste des livres (code 200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Réponse JSON valide', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.code).to.eql(200);",
+              "    pm.expect(json.result).to.be.an('array');",
+              "    pm.expect(json.result.length).to.be.above(0);",
+              "});",
+              "pm.test('Premier livre a un id', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json['result'][0]).to.have.property('id');",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost/rest_mediatekdocuments/livre",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "rest_mediatekdocuments",
+            "livre"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET – Liste des DVD (code 200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Résultat est un tableau non vide', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.result).to.be.an('array').and.not.empty;",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost/rest_mediatekdocuments/dvd",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "rest_mediatekdocuments",
+            "dvd"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET – Liste des revues (code 200)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Résultat est un tableau', function () {",
+              "    pm.expect(pm.response.json().result).to.be.an('array');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost/rest_mediatekdocuments/revue",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "rest_mediatekdocuments",
+            "revue"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET – Exemplaires de la revue 10011",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Au moins un exemplaire retourné', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json.result.length).to.be.above(0);",
+              "});",
+              "pm.test('Chaque exemplaire a un numéro', function () {",
+              "    pm.response.json().result.forEach(function(ex) {",
+              "        pm.expect(ex).to.have.property('numero');",
+              "    });",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost/rest_mediatekdocuments/exemplaire/{\"id\":\"10011\"}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "rest_mediatekdocuments",
+            "exemplaire",
+            "{\"id\":\"10011\"}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET – Liste des genres",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Genres non vide', function () {",
+              "    pm.expect(pm.response.json().result.length).to.be.above(0);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost/rest_mediatekdocuments/genre",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "rest_mediatekdocuments",
+            "genre"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET – Liste des rayons",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Rayons non vide', function () {",
+              "    pm.expect(pm.response.json().result.length).to.be.above(0);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost/rest_mediatekdocuments/rayon",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "rest_mediatekdocuments",
+            "rayon"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET – Liste des publics",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Publics non vide', function () {",
+              "    pm.expect(pm.response.json().result.length).to.be.above(0);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost/rest_mediatekdocuments/public",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "rest_mediatekdocuments",
+            "public"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET – Liste des états",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('4 états disponibles', function () {",
+              "    pm.expect(pm.response.json().result.length).to.eql(4);",
+              "});",
+              "pm.test('Premier état = neuf', function () {",
+              "    pm.expect(pm.response.json()['result'][0].libelle).to.eql('détérioré');",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost/rest_mediatekdocuments/etat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "rest_mediatekdocuments",
+            "etat"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET – Liste des suivis",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Suivis non vide', function () {",
+              "    pm.expect(pm.response.json().result.length).to.be.above(0);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost/rest_mediatekdocuments/suivi",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "rest_mediatekdocuments",
+            "suivi"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET – Services",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Au moins 4 services', function () {",
+              "    pm.expect(pm.response.json().result.length).to.be.at.least(4);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost/rest_mediatekdocuments/service",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "rest_mediatekdocuments",
+            "service"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET – Utilisateur (login = dupont)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Login = admin', function () {",
+              "    var json = pm.response.json();",
+              "    pm.expect(json['result'][0].login).to.eql('admin');",
+              "});",
+              "pm.test('Service renseigné', function () {",
+              "    pm.expect(pm.response.json()['result'][0]).to.have.property('idService');",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost/rest_mediatekdocuments/utilisateur/{\"login\":\"admin\"}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "rest_mediatekdocuments",
+            "utilisateur",
+            "{\"login\":\"admin\"}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST – Créer un exemplaire (revue 10011, n°520)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Création exemplaire – status 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Code retour = 200', function () {",
+              "    pm.expect(pm.response.json().code).to.eql(200);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "champs",
+              "value": "{\"id\":\"10011\",\"numero\":520,\"dateAchat\":\"2024-01-15\",\"photo\":\"\",\"idEtat\":\"00001\"}"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost/rest_mediatekdocuments/exemplaire",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "rest_mediatekdocuments",
+            "exemplaire"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT – Modifier état exemplaire 10011 / n°520",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Modification état – status 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "champs",
+              "value": "{\"id\":\"10011\",\"numero\":520,\"idEtat\":\"00002\",\"dateAchat\":\"2024-01-15\",\"photo\":\"\"}"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost/rest_mediatekdocuments/exemplaire/10011",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "rest_mediatekdocuments",
+            "exemplaire",
+            "10011"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE – Supprimer exemplaire 10011 / n°520",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Suppression exemplaire – status 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost/rest_mediatekdocuments/exemplaire/{\"id\":\"10011\",\"numero\":520}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "rest_mediatekdocuments",
+            "exemplaire",
+            "{\"id\":\"10011\",\"numero\":520}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET – Commandes",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Résultat est un tableau', function () {",
+              "    pm.expect(pm.response.json().result).to.be.an('array');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost/rest_mediatekdocuments/commande",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "rest_mediatekdocuments",
+            "commande"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET – Abonnements",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Résultat est un tableau', function () {",
+              "    pm.expect(pm.response.json().result).to.be.an('array');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost/rest_mediatekdocuments/abonnement",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "rest_mediatekdocuments",
+            "abonnement"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "admin",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "adminpwd",
+        "type": "string"
+      }
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-namespace MediatekDocumentTests
+namespace MediaTekDocumentProject
 {
     [TestClass]
     public class UnitTest1
