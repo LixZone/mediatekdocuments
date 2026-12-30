@@ -41,7 +41,7 @@ namespace MediaTekDocuments.model
         /// </summary>
         public Utilisateur(int id, string login, string password, string idService, string service)
         {
-            Id = Id;
+            Id = id;
             Login = login;
             Password = password;
             IdService = idService;

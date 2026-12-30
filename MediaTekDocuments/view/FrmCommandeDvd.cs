@@ -245,7 +245,8 @@ namespace MediaTekDocuments.view
             grpCommandeInfos.Text = "Ajouter une commande";
             ActiverModificationCommande(true, null);
 
-            string id = Guid.NewGuid().ToString("N").Substring(0, 10);
+            // 5 caractères : taille de la colonne id de la table commande
+            string id = Guid.NewGuid().ToString("N").Substring(0, 5);
             txbCommandeNumero.Text = id;
             cbxCommandeSuiviEdit.SelectedValue = "1";
         }

@@ -316,6 +316,7 @@ namespace MediaTekDocuments.view
             this.tabLivres.Text = "Livres";
             this.tabLivres.UseVisualStyleBackColor = true;
             this.tabLivres.Enter += new System.EventHandler(this.TabLivres_Enter);
+            this.tabLivres.AutoScroll = true;
             // 
             // btnSupprimerExemplaire
             // 
@@ -996,6 +997,7 @@ namespace MediaTekDocuments.view
             this.tabDvd.Text = "DVD";
             this.tabDvd.UseVisualStyleBackColor = true;
             this.tabDvd.Enter += new System.EventHandler(this.tabDvd_Enter);
+            this.tabDvd.AutoScroll = true;
             // 
             // btnSupprimerExemplaireDvd
             // 
@@ -1670,6 +1672,7 @@ namespace MediaTekDocuments.view
             this.tabRevues.Text = "Revues";
             this.tabRevues.UseVisualStyleBackColor = true;
             this.tabRevues.Enter += new System.EventHandler(this.tabRevues_Enter);
+            this.tabRevues.AutoScroll = true;
             // 
             // grpRevuesInfos
             // 
@@ -2142,6 +2145,7 @@ namespace MediaTekDocuments.view
             this.tabReceptionRevue.Text = "Parutions des revues";
             this.tabReceptionRevue.UseVisualStyleBackColor = true;
             this.tabReceptionRevue.Enter += new System.EventHandler(this.tabReceptionRevue_Enter);
+            this.tabReceptionRevue.AutoScroll = true;
             // 
             // grpReceptionExemplaire
             // 

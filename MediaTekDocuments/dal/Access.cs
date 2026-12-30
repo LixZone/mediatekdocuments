@@ -38,6 +38,12 @@ namespace MediaTekDocuments.dal
         /// méthode HTTP pour delete
         private const string DELETE = "DELETE";
 
+        // id des étapes de suivi, comme dans la table "suivi"
+        private const string SUIVI_EN_COURS = "1";
+        private const string SUIVI_LIVREE = "2";
+        private const string SUIVI_REGLEE = "3";
+        private const string SUIVI_RELANCEE = "4";
+
         /// <summary>
         /// Méthode privée pour créer un singleton
         /// initialise l'accès à l'API
@@ -273,7 +279,15 @@ namespace MediaTekDocuments.dal
         /// <returns>true si l'insertion a pu se faire (retour != null)</returns>
         public bool CreerExemplaire(Exemplaire exemplaire)
         {
-            String jsonExemplaire = JsonConvert.SerializeObject(exemplaire, new CustomDateTimeConverter());
+            // seulement les colonnes de la table exemplaire ("Etat" est un libellé, pas une colonne)
+            String jsonExemplaire = JsonConvert.SerializeObject(new
+            {
+                id = exemplaire.Id,
+                numero = exemplaire.Numero,
+                dateAchat = exemplaire.DateAchat,
+                photo = exemplaire.Photo,
+                idEtat = exemplaire.IdEtat
+            }, new CustomDateTimeConverter());
             try
             {
                 List<Exemplaire> liste = TraitementRecup<Exemplaire>(POST, "exemplaire", "champs=" + jsonExemplaire);
@@ -601,9 +615,7 @@ namespace MediaTekDocuments.dal
    
                 string ancienSuivi = commandes[0].IdSuivi;
 
-                if ((ancienSuivi == "livré" || ancienSuivi == "réglée") && (nouveauSuivi == "en cours" || nouveauSuivi == "relancée") ) return false;
-
-                if (nouveauSuivi == "réglée" && ancienSuivi != "livrée") return false;
+                if (!ChangementSuiviAutorise(ancienSuivi, nouveauSuivi)) return false;
 
                 string jsonCommande = JsonConvert.SerializeObject(new
                 {
@@ -619,12 +631,29 @@ namespace MediaTekDocuments.dal
             }
         }
 
+        /// <summary>
+        /// Vérifie qu'une commande peut passer d'une étape de suivi à une autre :
+        /// - une commande livrée ou réglée ne revient pas à "en cours" ou "relancée"
+        /// - une commande est réglée seulement si elle est déjà livrée
+        /// </summary>
+        /// <param name="ancienSuivi">id de l'étape actuelle</param>
+        /// <param name="nouveauSuivi">id de l'étape demandée</param>
+        /// <returns>true si le changement est autorisé</returns>
+        public static bool ChangementSuiviAutorise(string ancienSuivi, string nouveauSuivi)
+        {
+            if (ancienSuivi == nouveauSuivi) return true;
+            bool dejaLivree = ancienSuivi == SUIVI_LIVREE || ancienSuivi == SUIVI_REGLEE;
+            if (dejaLivree && (nouveauSuivi == SUIVI_EN_COURS || nouveauSuivi == SUIVI_RELANCEE)) return false;
+            if (nouveauSuivi == SUIVI_REGLEE && ancienSuivi != SUIVI_LIVREE) return false;
+            return true;
+        }
+
         public bool SupprimerCommande(CommandeDocument commande)
         {
             try
             {
-                // Vérification de la commande si elle n'est pas encore livré
-                if (commande.IdSuivi == "2") return false;
+                // Une commande livrée (ou réglée, donc déjà livrée) ne peut pas être supprimée
+                if (commande.IdSuivi == SUIVI_LIVREE || commande.IdSuivi == SUIVI_REGLEE) return false;
 
                 // Suppression du document
                 return TraitementRecup<Commande>(DELETE, "commande/" + convertToJson("id", commande.Id), null) != null;
@@ -640,11 +669,11 @@ namespace MediaTekDocuments.dal
         {
             try
             {
-                // Vérification des exemplaires
+                // Suppression refusée si une parution a été reçue pendant l'abonnement
                 var exemplaires = TraitementRecup<Exemplaire>(GET, "exemplaire/" + convertToJson("id", commande.IdRevue), null);
                 for (int i = 0; i < exemplaires.Count; i++)
                 {
-                    if (!ParutionDansAbonnement(commande.DateCommande, commande.DateFinAbonnement, exemplaires[i].DateAchat))
+                    if (ParutionDansAbonnement(commande.DateCommande, commande.DateFinAbonnement, exemplaires[i].DateAchat))
                     {
                         return false;
                     }
@@ -662,7 +691,14 @@ namespace MediaTekDocuments.dal
             }
         }
 
-        public bool ParutionDansAbonnement(DateTime dateCommande, DateTime dateFinAbonnement, DateTime dateAchat)
+        /// <summary>
+        /// Indique si une parution a été reçue pendant l'abonnement
+        /// </summary>
+        /// <param name="dateCommande">début de l'abonnement</param>
+        /// <param name="dateFinAbonnement">fin de l'abonnement</param>
+        /// <param name="dateAchat">date de la parution</param>
+        /// <returns>true si la parution est entre les 2 dates</returns>
+        public static bool ParutionDansAbonnement(DateTime dateCommande, DateTime dateFinAbonnement, DateTime dateAchat)
         {
             return dateAchat >= dateCommande && dateAchat <= dateFinAbonnement;
         }
@@ -674,7 +710,7 @@ namespace MediaTekDocuments.dal
         /// <param name="methode">verbe HTTP (GET, POST, PUT, DELETE)</param>
         /// <param name="message">information envoyée dans l'url</param>
         /// <param name="parametres">paramètres à envoyer dans le body, au format "chp1=val1&chp2=val2&..."</param>
-        /// <returns>liste d'objets récupérés (ou liste vide)</returns>
+        /// <returns>liste d'objets récupérés (ou liste vide), null si un ajout, une modification ou une suppression a échoué</returns>
         private List<T> TraitementRecup<T> (String methode, String message, String parametres)
         {
             // trans
@@ -697,6 +733,11 @@ namespace MediaTekDocuments.dal
                 else
                 {
                     Log.Warning("Access.TraitementRecup : code={Code} methode={Methode} message={Message} retour={Retour}", code, methode, message, (string)retour["message"]);
+                    // un ajout, une modification ou une suppression refusé doit être signalé
+                    if (!methode.Equals(GET))
+                    {
+                        return null;
+                    }
                 }
             }catch(Exception e)
             {

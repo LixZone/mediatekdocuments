@@ -9,7 +9,7 @@ namespace MediaTekDocuments.controller
     /// <summary>
     /// Contrôleur lié à FrmMediatek
     /// </summary>
-    class FrmMediatekController
+    public class FrmMediatekController
     {
         /// <summary>
         /// Objet d'accès aux données
@@ -308,14 +308,27 @@ namespace MediaTekDocuments.controller
             return access.SupprimerAbonnement(commande);
         }
 
+        /// <summary>
+        /// Abonnements qui se terminent dans les 30 prochains jours.
+        /// </summary>
+        /// <returns>abonnements qui finissent bientôt</returns>
         public List<Abonnement> GetAbonnementsFinProche()
         {
-            List<Abonnement> abonnements = GetAllAbonnements();
+            return FiltrerFinProche(GetAllAbonnements(), DateTime.Today);
+        }
 
-            DateTime aujourdHui = DateTime.Now;
+        /// <summary>
+        /// Garde les abonnements qui finissent entre aujourd'hui et aujourd'hui + 30 jours,
+        /// triés par date de fin. Méthode séparée pour pouvoir la tester sans l'API.
+        /// </summary>
+        /// <param name="abonnements">liste complète des abonnements</param>
+        /// <param name="aujourdHui">date du jour</param>
+        /// <returns>abonnements qui finissent bientôt</returns>
+        public static List<Abonnement> FiltrerFinProche(List<Abonnement> abonnements, DateTime aujourdHui)
+        {
             DateTime limite = aujourdHui.AddDays(30);
-
-            return abonnements.Where(a => a.DateFinAbonnement >= aujourdHui && a.DateFinAbonnement <= limite)
+            return abonnements
+                .Where(a => a.DateFinAbonnement >= aujourdHui && a.DateFinAbonnement <= limite)
                 .OrderBy(a => a.DateFinAbonnement)
                 .ToList();
         }
